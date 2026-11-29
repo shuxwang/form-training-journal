@@ -100,13 +100,13 @@ const sessions={
  UA:{title:'上肢 A · 推',focus:'上胸 · 肩中后束 · 三头',time:'约 70–90 分钟（含热身）',ids:['incline','lateral','fly','rear','triceps']},
  UC:{title:'上肢 C · 拉',focus:'背部 · 二头 · 腹部',time:'约 85–105 分钟（含热身）',ids:['pulldown','chestrow','straightarm','curl','hammer','floorcrunch']},
  UB:{title:'上肢 B · 综合',focus:'单侧推胸 · 肩中后束 · 背 · 腹部',time:'约 95–120 分钟（含热身）',ids:['singlepress','rear','row','lateral','neutral','fly','reversecrunch']},
- LC:{title:'腿部＋腹部',focus:'下肢 · 核心 · 侧平举',time:'约 95–120 分钟（含热身）',ids:['squat','rdl','legcurl','calf','deadbug','pallof','lateral']},
+ LC:{title:'腿部＋腹部',focus:'下肢 · 核心 · 侧平举',time:'约 80–105 分钟（含热身）',ids:['squat','rdl','legcurl','deadbug','pallof','lateral']},
  LA:{title:'下肢 A（旧版）',focus:'历史训练记录',time:'按原记录',ids:['squat','rdl','legcurl','calf','crunch']},
  LB:{title:'下肢 B（旧版）',focus:'历史训练记录',time:'按原记录',ids:['legpress','split','hip','legcurl','calf','deadbug']},
  REST:{title:'主动恢复',focus:'步行 · 轻活动 · 充足睡眠',time:'20–30 分钟',ids:[]}
 };
 const order=['UA','UC','UB','LC'];
-function defaults(){return {version:1,programRevision:8,profile:{age:22,height:185,weight:90,start:today(),calories:2700,protein:180,days:[2,3,5,0]},logs:{}}}
+function defaults(){return {version:1,programRevision:9,profile:{age:22,height:185,weight:90,start:today(),calories:2700,protein:180,days:[2,3,5,0]},logs:{}}}
 let state=defaults(),loadFailed=false,storageOK=true;
 try{const raw=localStorage.getItem(KEY);if(raw){const val=JSON.parse(raw);if(!validateState(val))throw Error('invalid');state=migrate(val)}}catch(e){storageOK=false;loadFailed=true}
 let selected=today(),page='today',planSession='UA',calendarMonth=selected.slice(0,7),toastTimeout,confirmAction;
@@ -123,7 +123,7 @@ function save(){if(loadFailed){toast('原记录读取失败，暂未覆盖。请
 function toast(msg){$('#toast').textContent=msg;$('#toast').classList.add('show');clearTimeout(toastTimeout);toastTimeout=setTimeout(()=>$('#toast').classList.remove('show'),3500)}
 function scheduled(date){const i=[2,3,5,0].indexOf(parseDate(date).getDay());return i<0?'REST':order[i]}
 function sessionFor(date){return scheduled(date)}
-function newLog(date){const session=scheduled(date);return {session,programRevision:8,ids:[...sessions[session].ids],checked:false,habits:{},note:'',measures:{},sets:{},warmups:{}}}
+function newLog(date){const session=scheduled(date);return {session,programRevision:9,ids:[...sessions[session].ids],checked:false,habits:{},note:'',measures:{},sets:{},warmups:{}}}
 function logFor(date,create=false){if(!state.logs[date]&&create)state.logs[date]=newLog(date);return state.logs[date]||newLog(date)}
 function week(date=selected){return Math.max(1,Math.floor(dayDiff(date,state.profile.start)/7)+1)}
 function phase(date=selected){const w=week(date);if(w<=2)return {name:'完整组数 · 校准负重',rir:'保留 2–3 次余力',n:0};if(w<=5)return {name:'稳步加量',rir:'保留 2 次余力',n:1};if(w===6||w===12)return {name:w===6?'减量恢复':'减量与复盘',rir:'保留 4 次余力',n:w===6?2:3};if(w<=12)return {name:'渐进增肌',rir:'保留 1–2 次余力',n:3};return {name:'周期完成 · 待复盘',rir:'保留 3 次余力',n:3}}
@@ -247,7 +247,7 @@ function migrateLegacy7(v){
  }
  v.programRevision=7;repairOpenDrafts(v);return v;
 }
-function migrate(v){
+function migrateLegacy8(v){
  if(v.programRevision===8){repairOpenDrafts(v);return v}
  migrateLegacy7(v);
  for(const [date,log] of Object.entries(v.logs)){
@@ -259,6 +259,29 @@ function migrate(v){
   }
  }
  v.programRevision=8;
+ repairOpenDrafts(v);
+ return v;
+}
+function migrate(v){
+ if(v.programRevision===9){repairOpenDrafts(v);return v}
+ // Revision 8 included standing calf raises on Sundays.
+ const oldSunday=['squat','rdl','legcurl','calf','deadbug','pallof','lateral'];
+ if(v.programRevision!==8)migrateLegacy8(v);
+ for(const [date,log] of Object.entries(v.logs)){
+  if(log.session!=='LC'){
+   if(log.programRevision===8)log.programRevision=9;
+   continue;
+  }
+  log.ids ||= [...oldSunday];
+  const started=Object.values(log.sets).some(sets=>sets.some(set=>set.done||set.kg!==''||set.reps!==''));
+  const calfWarmup=Object.values(log.warmups?.calf||{}).some(value=>value!=='');
+  if(date>=today()&&!log.checked&&!started&&!calfWarmup&&scheduled(date)==='LC'){
+   log.ids=[...sessions.LC.ids];
+   delete log.sets.calf;
+   log.programRevision=9;
+  }
+ }
+ v.programRevision=9;
  repairOpenDrafts(v);
  return v;
 }
@@ -279,7 +302,7 @@ function repairOpenDrafts(v){
 }
 function logNotice(l){
  if(!state.logs[selected])return '';
- const old=l.programRevision!==8;
+ const old=l.programRevision!==9;
  const changed=l.workSetsUpdated===true;
  let message='';
  if(changed&&!l.checked)message='未完成记录的工作组已补齐；原来的重量、次数、完成勾选均已保留。';
@@ -297,7 +320,7 @@ function renderPlanDetail(){const k=order.includes(planSession)?planSession:'UA'
 function renderResearch(){return `<article class="card prose research-card"><div class="section-heading"><h3>训练安排与参考来源</h3><span>查阅日期：2026-11-25</span></div><p>已核对 Jeremy Ethier、Jeff Cavaliere（ATHLEAN-X）与 Mike Israetel／RP Strength 的公开网页。以下是按你的训练日、上肢优先和每动作 4 组要求改编的个人方案，<strong>不是任何博主的原版计划，也不是保证增肌效果的处方</strong>。</p><table class="research-table"><thead><tr><th>参考来源</th><th>原文内容</th><th>本版如何采用</th></tr></thead><tbody><tr><td>Jeremy Ethier<br>推／拉／腿</td><td>推、拉日各示例 6 个动作；复合动作多为 3–4 组，部分孤立动作 2–3 组。</td><td>周二推、周三拉，周五结合推胸、划船和下拉。</td></tr><tr><td>ATHLEAN-X<br>PPL 完整指南</td><td>部分训练列出 7 个动作；组合胸托划船、上拉／直臂下压、臂部与肩部辅助训练，组数并不统一。</td><td>拉日加入直臂下拉，补充肩伸展；采用胸托划船控制腰部疲劳，未照搬硬拉或全部辅助动作。</td></tr><tr><td>RP Strength<br>胸部与训练量指南</td><td>胸部每周覆盖水平推、上斜推、飞鸟；强调训练量建议是起点，应按表现和恢复调整。</td><td>上斜推、水平推和夹胸分两天完成，每周 16 个直接组。</td></tr></tbody></table><details open><summary>怎样判断这轮调整有效？</summary><p>单臂推胸用同一器械，记录每侧负重和次数，并在备注写下哪侧先失去控制。侧平举和反向蝴蝶机以能控制回程的重量做 12–20 次，留约 2 次余力。连续四周观察同等幅度下的次数、肩部外观和腰围趋势。</p></details><div class="source-links"><a href="https://builtwithscience.com/fitness-tips/push-pull-legs-routine/" target="_blank" rel="noopener noreferrer">① Jeremy Ethier：The Best Push Pull Legs Routine ↗</a><a href="https://builtwithscience.com/workouts/upper-body-workout/" target="_blank" rel="noopener noreferrer">② Jeremy Ethier：The Best Upper Body Workout Routine and Exercises ↗</a><a href="https://learn.athleanx.com/articles/push-pull-legs-routine-the-complete-guide" target="_blank" rel="noopener noreferrer">③ ATHLEAN-X：Push Pull Legs Routine — Complete Guide ↗</a><a href="https://rpstrength.com/blogs/articles/chest-hypertrophy-training-tips" target="_blank" rel="noopener noreferrer">④ RP Strength：Chest Hypertrophy Training Tips ↗</a><a href="https://rpstrength.com/blogs/articles/training-volume-landmarks-muscle-growth" target="_blank" rel="noopener noreferrer">⑤ RP Strength：Training Volume Landmarks for Muscle Growth ↗</a></div><p class="fine">这些是作者的公开训练建议，不等于所有结论都已被直接验证；本版没有把肌电激活排名当成肌肉增长的证明。未取得 Jeff Nippard 页面正文，因此未把其计划列为本次已核实依据。</p></article>`}
 
 function renderSchedule(){return `<div class="week-plan">${[['周一','休息 / 组会'],['周二','上肢 A · 推'],['周三','上肢 C · 拉＋腹'],['周四','恢复 / 有氧'],['周五','上肢 B＋腹'],['周六','恢复 / 有氧'],['周日','腿部＋腹']].map(([d,t])=>`<div>${d}<b>${t}</b></div>`).join('')}</div>`}
-function renderVolume(){const per=id=>order.reduce((n,k)=>n+(sessions[k].ids.includes(id)?exercises[id].sets:0),0);const groups=[['胸部',per('incline')+per('bench')+per('singlepress')+per('fly')],['背部',per('pulldown')+per('chestrow')+per('row')+per('neutral')+per('straightarm')],['肩中束 / 后束',`${per('lateral')} / ${per('rear')}`],['推肩',per('shoulderpress')],['股四头',per('squat')+per('legpress')+per('split')],['腘绳肌',per('rdl')+per('legcurl')],['小腿 / 核心',`${per('calf')} / ${per('crunch')+per('floorcrunch')+per('deadbug')+per('reversecrunch')+per('pallof')}`],['二头 / 三头直接组',`${per('curl')+per('hammer')} / ${per('triceps')+per('overheadtri')}`]];return `<article class="card prose"><h3>上肢与腹部优先 · 常规周工作组</h3><p>固定周二、周三、周五、周日训练；每个动作都是 4 个工作组，热身另计。上肢每周 3 次；腹部／核心安排周三、周五、周日，共 16 组。周日腿部 4 个动作、16 组，另加核心 2 个动作、8 组。周二和周五练反向蝴蝶机。侧平举分布在周二、周五及周日腿腹训练末尾。周五单臂推胸从控制较差的一侧开始。常规周四天分别为 20、24、28、28 个工作组。</p><div class="volume-grid">${groups.map(([k,n])=>`<div>${k}<b>${n} <small>组 / 周</small></b></div>`).join('')}</div><p>按主要目标肌群统计；臀肌由深蹲与罗马尼亚硬拉共同训练，不把复合动作刺激重复算成手臂或前束的直接组。热身与激活不计入这些组数。</p><div class="volume-total">${order.map(k=>`${sessions[k].title}：${sessions[k].ids.reduce((n,id)=>n+exercises[id].sets,0)} 组`).join('　·　')}</div><p>工作组通常保留 1–3 次标准动作余力，动作幅度稳定。第 1–2 周也执行完整组数，但保留 2–3 次余力；第 6、12 周减量。常规周每动作 4 组；第 6、12 周明确安排每动作 2 组的减量恢复。若连续退步或酸痛超过 72 小时并影响动作，先处理疲劳，不为了凑组数勉强完成。</p></article>`}
+function renderVolume(){const per=id=>order.reduce((n,k)=>n+(sessions[k].ids.includes(id)?exercises[id].sets:0),0);const groups=[['胸部',per('incline')+per('bench')+per('singlepress')+per('fly')],['背部',per('pulldown')+per('chestrow')+per('row')+per('neutral')+per('straightarm')],['肩中束 / 后束',`${per('lateral')} / ${per('rear')}`],['推肩',per('shoulderpress')],['股四头',per('squat')+per('legpress')+per('split')],['腘绳肌',per('rdl')+per('legcurl')],['小腿 / 核心',`${per('calf')} / ${per('crunch')+per('floorcrunch')+per('deadbug')+per('reversecrunch')+per('pallof')}`],['二头 / 三头直接组',`${per('curl')+per('hammer')} / ${per('triceps')+per('overheadtri')}`]];return `<article class="card prose"><h3>上肢与腹部优先 · 常规周工作组</h3><p>固定周二、周三、周五、周日训练；每个动作都是 4 个工作组，热身另计。上肢每周 3 次；腹部／核心安排周三、周五、周日，共 16 组。周日用深蹲、罗马尼亚硬拉和坐姿腿弯举练腿，共 12 组。再做核心 8 组和侧平举 4 组。周二和周五练反向蝴蝶机。侧平举分布在周二、周五及周日腿腹训练末尾。周五单臂推胸从控制较差的一侧开始。常规周四天分别为 20、24、28、24 个工作组。</p><div class="volume-grid">${groups.map(([k,n])=>`<div>${k}<b>${n} <small>组 / 周</small></b></div>`).join('')}</div><p>按主要目标肌群统计；臀肌由深蹲与罗马尼亚硬拉共同训练，不把复合动作刺激重复算成手臂或前束的直接组。热身与激活不计入这些组数。</p><div class="volume-total">${order.map(k=>`${sessions[k].title}：${sessions[k].ids.reduce((n,id)=>n+exercises[id].sets,0)} 组`).join('　·　')}</div><p>工作组通常保留 1–3 次标准动作余力，动作幅度稳定。第 1–2 周也执行完整组数，但保留 2–3 次余力；第 6、12 周减量。常规周每动作 4 组；第 6、12 周明确安排每动作 2 组的减量恢复。若连续退步或酸痛超过 72 小时并影响动作，先处理疲劳，不为了凑组数勉强完成。</p></article>`}
 function renderPreparation(k){const upper=['UA','UB','UC'].includes(k);return `<section class="prep"><h3>先做这套热身与动作准备 · ${upper?'上肢日':'下肢日'}</h3><ol>${upper?`<li><b>一般热身：</b>跑步机快走或单车 5 分钟，身体微热、呼吸略快，但能完整说话。</li><li><b>肩胛俯卧撑 1 × 10：</b>双手撑墙或高凳，手肘伸直，只让肩胛靠近再推开；躯干保持直线。</li><li><b>轻弹力带外旋 1 × 12 / 侧：</b>肘夹身体侧面、屈肘 90°，前臂向外转，躯干不扭。选能轻松做 20 次以上的带子；带子阻力不硬换算成公斤。</li><li><b>墙面滑手 1 × 8：</b>肋骨下沉，双臂沿墙上滑至无痛范围；不要耸肩或塌腰。随后按下方第一个${k==='UC'?'下拉':'推举'}动作递增热身。</li>`:`<li><b>一般热身：</b>单车或跑步机快走 5 分钟，轻微发热即可。</li><li><b>扶墙踝前移 1 × 10 / 侧：</b>脚跟着地，膝盖向脚尖方向前送，活动到无痛范围。</li><li><b>自重深蹲 1 × 10：</b>脚掌踩稳、膝盖与脚尖同向；用当天能稳定控制的深度，不追求强压到底。</li><li><b>自重臀桥 1 × 10：</b>肋骨下沉，臀部顶起并停 1 秒；不要靠腰向后折。</li><li><b>徒手髋铰链 1 × 8：</b>微屈膝，臀部向后推，脊柱稳定。随后做${['LA','LC'].includes(k)?'深蹲':'腿举'}的递增热身。</li>`}</ol><p class="fine">以上各做一轮，约 8–10 分钟，不追求酸胀或力竭。这里的“激活”用于排练动作、确认舒适范围，并不是把肌肉练累。递增负重热身另需约 5–10 分钟，其他动作按各自提示衔接。</p></section>`}
 function warmupSpec(id){
  if(id==='singlepress')return {steps:[[.4,8],[.6,5],[.8,3]],preface:'先调好座高和起始角度。以下按单侧工作重量计算，每侧各完成所列次数。第一次用这台机器，从最轻档找两侧都能稳定控制的重量。'};
