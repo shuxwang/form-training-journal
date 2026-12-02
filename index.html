@@ -18,7 +18,7 @@
 .cloud-bar{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:18px 20px;background:#e5edda;border:1px solid #ccdabd;border-radius:14px;margin-bottom:17px}.cloud-bar strong{font-size:13px;overflow-wrap:anywhere}.cloud-bar p{font-size:11px;color:#5b7051;margin:5px 0 0}.cloud-buttons{display:flex;flex-wrap:wrap;gap:7px}.cloud-buttons [hidden]{display:none!important}#conflict-items{display:grid;gap:17px}#conflict-items small{display:block;white-space:pre-wrap;overflow-wrap:anywhere}#cloud-auth .field input{font-size:16px}@media(max-width:700px){.cloud-bar{display:block;padding:15px}.cloud-buttons{margin-top:12px}.cloud-bar strong{font-size:12px}.cloud-bar p{font-size:11px}}
 .tan-lesson{margin:10px 0 6px;padding:9px 12px;border-left:3px solid #597756;background:#f0f4ec;border-radius:4px;max-width:100%;overflow-wrap:anywhere}.tan-lesson a,.tan-library a{color:#234f3a;font-weight:650}.tan-lesson small{display:block;font-size:11px;color:#54634f;margin:3px 0}.tan-lesson p,.tan-library li p{font-size:13px;line-height:1.55;margin:4px 0}.tan-library ol{list-style:none;padding-left:0}.tan-library li{margin:12px 0}
 .clip-box summary{cursor:pointer;color:#234f3a;font-size:14px;font-weight:650;padding:7px 0}.clip-box video{display:block;width:100%;max-height:380px;background:#101611;border-radius:8px;margin:7px 0}.clip-box h5{margin:12px 0 6px;font-size:14px}.clip-player video{aspect-ratio:16/9;object-fit:contain}.clip-status{margin:6px 0}
-</style>
+.original-warmup-steps{padding-left:24px}.original-warmup-steps>li{padding:8px 0 16px;border-bottom:1px solid var(--line)}.original-warmup-steps h4{margin:4px 0;font-size:15px}.warmup-demo{margin:8px 0}.warmup-demo summary,.warmup-adjust summary{cursor:pointer;font-weight:650}.warmup-demo video{display:block;width:100%;max-height:400px;background:#101611;border-radius:8px;margin:8px 0}.warmup-adjust{margin:10px 0;padding:10px 12px;background:#fff2de;border-left:3px solid #b67a35;border-radius:6px;font-size:13px}</style>
 </head>
 <body>
 <div class="app">
@@ -713,9 +713,9 @@ const programLessons={
 };
 
 function mobileMedia(filename){return (location.protocol==='file:'&&!document.querySelector('link[rel="manifest"]')?'https://shuxwang.github.io/form-training-journal/':'./')+'mobile16-'+filename}
-function renderClipPlayer(id,media,original){
+function renderClipPlayer(id,media,original,label=exercises[id].name){
  const poster=media.replace(/\.mp4$/,'.jpg');
- return `<div class="clip-player"><video controls playsinline webkit-playsinline preload="none" poster="${poster}" aria-label="${exercises[id].name}教学片段" src="${media}"></video><button class="btn small" data-action="play-clip">▶ 播放教学视频</button><p class="clip-status fine" role="status">点击播放，视频需要联网加载。</p><p class="fine"><a target="_blank" rel="noopener noreferrer" href="${media}">单独打开视频 ↗</a> · <a target="_blank" rel="noopener noreferrer" href="${original}">打开 B 站原作 ↗</a></p></div>`;
+ return `<div class="clip-player"><video controls playsinline webkit-playsinline preload="none" poster="${poster}" aria-label="${esc(label)}教学片段" src="${media}"></video><button class="btn small" data-action="play-clip">▶ 播放教学视频</button><p class="clip-status fine" role="status">点击播放，视频需要联网加载。</p><p class="fine"><a target="_blank" rel="noopener noreferrer" href="${media}">单独打开视频 ↗</a> · <a target="_blank" rel="noopener noreferrer" href="${original}">打开 B 站原作 ↗</a></p></div>`;
 }
 document.addEventListener('click',e=>{
  const b=e.target.closest('[data-action="play-clip"]');if(!b)return;
@@ -1068,11 +1068,324 @@ function logNotice(l){
  return message||reopen?`<div class="banner">${message}${reopen?'<br><button class="btn small" data-action="reopen-four">保留已做组，补齐并继续今天的训练</button>':''}</div>`:'';
 }
 function validWarmups(v){return v===undefined||!!(v&&typeof v==='object'&&!Array.isArray(v)&&Object.entries(v).every(([id,w])=>Object.hasOwn(exercises,id)&&w&&typeof w==='object'&&Object.entries(w).every(([k,n])=>['work','increment','bar'].includes(k)&&(n===''||inRange(n,0,1000)))))}
-function renderPlanAccess(){return `<section class="card plan-access"><div class="section-heading"><h2>当前计划 · 四天各 6 个动作</h2><span>常规工作组，热身另计；休息日也能查看</span></div><p>周二：<strong>平板杠铃卧推、辅助双杠臂屈伸</strong>；周三：<strong>辅助引体向上</strong>。每项 4 个正式组；正式计划无需龙门架。点击对应日期查看完整动作。</p><button class="btn outline small" data-action="refresh-page">刷新网页 · 保留记录</button><div class="plan-access-buttons">${order.map((k,i)=>`<button class="btn secondary" data-preview="${k}">${weekdays[state.profile.days[i]]} · ${sessions[k].title} ↗</button>`).join('')}</div></section>`}
+function renderPlanAccess(){return `<section class="card plan-access"><div class="section-heading"><h2>当前计划 · 四天各 6 个动作</h2><span>常规工作组，热身另计；休息日也能查看</span></div><p>周二：<strong>平板杠铃卧推、辅助双杠臂屈伸</strong>；周三：<strong>辅助引体向上</strong>。每项 4 个正式组；正式计划无需龙门架。热身已按原课逐项列出，并附演示。点击对应日期查看完整动作。</p><button class="btn outline small" data-action="refresh-page">刷新网页 · 保留记录</button><div class="plan-access-buttons">${order.map((k,i)=>`<button class="btn secondary" data-preview="${k}">${weekdays[state.profile.days[i]]} · ${sessions[k].title} ↗</button>`).join('')}</div></section>`}
 function renderPlanDetail(){const k=order.includes(planSession)?planSession:'UA',ss=sessions[k],l={session:k,ids:[...ss.ids],sets:{},warmups:{}};for(const id of l.ids)l.sets[id]=Array.from({length:exercises[id].sets},()=>({kg:'',reps:'',done:false}));return `<article id="plan-detail" class="card"><div class="section-heading"><h2>动作与热身手册</h2><span>任何日期都可查看</span></div><div class="plan-access-buttons">${order.map(id=>`<button class="btn ${id===k?'':'secondary'} small" data-preview="${id}" aria-pressed="${id===k}">${sessions[id].title}</button>`).join('')}</div><h3>${weekdays[state.profile.days[order.indexOf(k)]]} · ${ss.title}</h3><p class="fine">${ss.focus} · ${ss.time}</p><div class="banner">这里展示常规周完整计划：每个动作 4 个工作组（热身另计），与今天是否休息无关。可试算热身重量，试算不保存，也不会产生打卡记录。正式训练请返回「今日打卡」；第 6、12 周的组数会在那里自动减量。</div>${renderPreparation(k)}${l.ids.map((id,i)=>renderExercise(id,i,l)).join('')}</article>`}
 function renderSchedule(){return `<div class="week-plan">${[['周一','休息 / 组会'],['周二','胸肩＋腹'],['周三','背后束＋腹'],['周四','恢复 / 有氧'],['周五','肩背＋腹'],['周六','恢复 / 有氧'],['周日','腿背＋腹']].map(([d,t])=>`<div>${d}<b>${t}</b></div>`).join('')}</div>`}
 function renderVolume(){const per=id=>order.reduce((n,k)=>n+(sessions[k].ids.includes(id)?exercises[id].sets:0),0);const groups=[['胸部',per('barbellbench')+per('assistedDip')+per('incline')+per('bench')+per('singlepress')+per('fly')+per('declinefly')],['背部',per('singlepulldown')+per('singlerow')+per('assistedPullup')+per('pulldown')+per('chestrow')+per('row')+per('neutral')+per('straightarm')],['肩中束 / 后束',`${per('lateral')} / ${per('rearrow')+per('rear')+per('rearDB')+per('supportedfly')+per('facepull')}`],['推肩',per('dbpress')+per('shoulderpress')],['股四头',per('gobletsquat')+per('squat')+per('legpress')+per('split')],['腘绳肌',per('rdl')+per('legcurl')],['小腿 / 核心',`${per('calf')} / ${per('declinecrunch')+per('crunch')+per('floorcrunch')+per('benchlean')+per('deadbug')+per('kneeraise')+per('reversecrunch')+per('pallof')}`],['二头 / 三头直接组',`${per('curl')+per('hammer')+per('pronecurl')} / ${per('triceps')+per('overheadtri')}`]];return `<article class="card prose"><h3>上肢与腹部优先 · 常规周工作组</h3><p>固定周二、周三、周五、周日训练；每个动作都是 4 个工作组，热身另计。背部每周 24 个直接组，肩中束 12 组、后束 8 组，另有推肩 4 组。周三腹部 8 组，其余训练日各 4 组，共 20 组。周二三个胸部动作共 12 组，周日两个腿部动作共 8 组。四天各 6 个动作、24 组，每周共 96 组；二头直接训练共 8 组。这个总量较高，保留 2–3 次余力，不以增加动作数为由每组力竭。前两周保留 2–3 次余力，观察恢复后再推进负重；腿部出现变形即收组，下组降重。</p><div class="volume-grid">${groups.map(([k,n])=>`<div>${k}<b>${n} <small>组 / 周</small></b></div>`).join('')}</div><p>按主要目标肌群统计；臀肌由深蹲与罗马尼亚硬拉共同训练，不把复合动作刺激重复算成手臂或前束的直接组。热身与激活不计入这些组数。</p><div class="volume-total">${order.map(k=>`${sessions[k].title}：${sessions[k].ids.reduce((n,id)=>n+exercises[id].sets,0)} 组`).join('　·　')}</div><p>工作组通常保留 1–3 次标准动作余力，动作幅度稳定。第 1–2 周也执行完整组数，但保留 2–3 次余力；第 6、12 周减量。常规周每动作 4 组；第 6、12 周明确安排每动作 2 组的减量恢复。若连续退步或酸痛超过 72 小时并影响动作，先处理疲劳，不为了凑组数勉强完成。</p></article>`}
-function renderPreparation(k){const upper=['UA','UB','UC'].includes(k);return `<section class="prep"><h3>先做这套热身与动作准备 · ${upper?'上肢日':'下肢日'}</h3><ol>${upper?`<li><b>一般热身：</b>跑步机快走或单车 5 分钟，身体微热、呼吸略快，但能完整说话。</li><li><b>肩胛俯卧撑 1 × 10：</b>双手撑墙或高凳，手肘伸直，只让肩胛靠近再推开；躯干保持直线。</li><li><b>轻弹力带外旋 1 × 12 / 侧：</b>肘夹身体侧面、屈肘 90°，前臂向外转，躯干不扭。选能轻松做 20 次以上的带子；带子阻力不硬换算成公斤。</li>${k==='UC'?'<li><b>凳上支撑屈伸肘 · 轻松做 1–2 组，每组 6 次。</b>面对稳固高凳，双手撑牢，脚向凳靠近以减轻负荷，躯干保持直线，小幅屈伸肘。结束后进入辅助引体热身：先增加辅助重量，轻松排练。</li>':k==='UA'?'<li><b>高凳俯卧撑 · 1 组 6–8 次。</b>双手撑牢凳面，身体成直线，轻松推起。随后用空杆开始平板杠铃卧推热身。</li>':'<li><b>墙面滑手 1 × 8：</b>肋骨下沉，双臂沿墙上滑至无痛范围；不要耸肩或塌腰。随后按下方第一个动作的提示递增热身。</li>'}`:`<li><b>一般热身：</b>单车或跑步机快走 5 分钟，轻微发热即可。</li><li><b>扶墙踝前移 1 × 10 / 侧：</b>脚跟着地，膝盖向脚尖方向前送，活动到无痛范围。</li><li><b>自重深蹲 1 × 10：</b>脚掌踩稳、膝盖与脚尖同向；用当天能稳定控制的深度，不追求强压到底。</li><li><b>自重臀桥 1 × 10：</b>肋骨下沉，臀部顶起并停 1 秒；不要靠腰向后折。</li><li><b>徒手髋铰链 1 × 8：</b>微屈膝，臀部向后推，脊柱稳定。随后按当天第一个腿部动作递增热身。</li>`}</ol><p class="fine">以上动作按标注次数完成一轮，约 8–10 分钟，不追求酸胀或力竭。这里的“激活”用于排练动作、确认舒适范围，并不是把肌肉练累。递增负重热身另需约 5–10 分钟，其他动作按各自提示衔接。</p></section>`}
+const originalWarmups={
+ "UA": {
+  "title": "胸部课原版热身",
+  "bv": "BV1adDsBUELf",
+  "course": "第一期正式训练",
+  "start": 4650,
+  "steps": [
+   {
+    "key": "chest-ball",
+    "title": "小球放松胸前上方",
+    "start": 4677,
+    "duration": 24,
+    "dose": "原课未明确组数、次数或时长。",
+    "cue": "站在墙边，用小球抵住胸前上方的肌肉，同时缓慢活动同侧肩；两侧都做。",
+    "adjust": "轻压肌肉即可，避开骨头和腋窝；不把疼痛当成有效标准。"
+   },
+   {
+    "key": "chest-roll",
+    "title": "泡沫轴放松胸部",
+    "start": 4722,
+    "duration": 24,
+    "dose": "原课未明确组数、次数或时长。",
+    "cue": "原课示范胸部压在泡沫轴上，小幅前后滚动，身体撑起、膝盖离地。",
+    "adjust": "膝盖着地可减轻支撑负担；正常呼吸，不憋气。"
+   },
+   {
+    "key": "biceps-roll",
+    "title": "泡沫轴放松肱二头肌",
+    "start": 4764,
+    "duration": 24,
+    "dose": "原课未明确组数、次数或时长。",
+    "cue": "泡沫轴纵向放置，上臂前侧压在轴上，小范围滚动。",
+    "adjust": ""
+   },
+   {
+    "key": "chest-band",
+    "title": "弹力带水平外展",
+    "start": 4794,
+    "duration": 24,
+    "dose": "原课说“多次数”，未给出固定组数或次数。",
+    "cue": "双手向两侧拉开，躯干不前顶；回程不完全松掉弹力带。",
+    "adjust": ""
+   },
+   {
+    "key": "chest-circle",
+    "title": "弹力带小幅绕肩",
+    "start": 4824,
+    "duration": 24,
+    "dose": "原课未明确组数、次数或时长。",
+    "cue": "从眼前到肩部后上方的小范围绕动，保持躯干稳定，不做从身体前下方绕到后下方的大圈。",
+    "adjust": ""
+   },
+   {
+    "key": "chest-y",
+    "title": "俯卧 Y 字抬臂",
+    "start": 4856,
+    "duration": 44,
+    "dose": "原课未明确组数、次数或时长。",
+    "cue": "俯卧垫上，双臂呈 Y 字、拇指向上，抬臂时躯干不动，不靠顶腰抬起。原课另演示胸下放泡沫轴及屈伸臂进阶。",
+    "adjust": "先用垫上自重版本；进阶是可选项，不额外叠加。"
+   },
+   {
+    "key": "chest-plank",
+    "title": "拉锯式平板支撑",
+    "start": 4925,
+    "duration": 32,
+    "dose": "原课未明确组数、次数或时长。",
+    "cue": "前臂支撑，身体小幅前后移动；前臂保持相对平行，并向外侧发力。它和后面的折叠俯卧撑都是原课的前锯肌准备选择。",
+    "adjust": "根据控制能力选择一个版本，不必将所有进阶都做一遍。"
+   },
+   {
+    "key": "chest-pike",
+    "title": "折叠式俯卧撑／倒立进阶",
+    "start": 4965,
+    "duration": 32,
+    "dose": "原课未明确组数、次数或时长。",
+    "cue": "原课先提倒立，再给出身体呈三角形的折叠式俯卧撑退阶；能力足够时才提到上墙。",
+    "adjust": "无倒立经验时选择折叠式退阶；不要求直接尝试倒立。"
+   },
+   {
+    "key": "chest-wrist",
+    "title": "靠墙手腕支撑",
+    "start": 5005,
+    "duration": 38,
+    "dose": "原课未明确组数、次数或时长。",
+    "cue": "按视频手位面向墙支撑，以身体与墙的角度调节阻力；原课强调不要给手腕过大压力。",
+    "adjust": "从接近直立、很小的压力开始；手腕不适就停止。"
+   }
+  ],
+  "change": "按原课顺序完整列出。原课的进阶和替代保留为选择项；未规定的剂量不补写成作者要求。需要统一起点时，可选每个动态动作 1 组 6–10 次、支撑 10–15 秒、放松每处 20–30 秒；这些是本站补充，不是原课数字。"
+ },
+ "UC": {
+  "title": "背部课原版热身",
+  "bv": "BV1ofdnBZEi3",
+  "course": "三分化第二期背部，二头",
+  "start": 4803,
+  "steps": [
+   {
+    "key": "back-stretch",
+    "title": "伟大者伸展（弓步转体）",
+    "start": 4805,
+    "duration": 36,
+    "dose": "原课要求两侧都做；该处次数语音不清，未据转写确定数字。",
+    "cue": "一腿向前呈弓步，对侧手撑地；同侧手先向支撑臂下穿过，再转体向上打开，目光跟随手。",
+    "adjust": ""
+   },
+   {
+    "key": "back-circle",
+    "title": "弹力带小幅绕肩",
+    "start": 4845,
+    "duration": 36,
+    "dose": "原课：2 组，每组十几至 20 次。",
+    "cue": "眼前到肩后上方的小幅度绕动，保持张力；身体不向前顶，不把手放到底。",
+    "adjust": ""
+   },
+   {
+    "key": "back-reach",
+    "title": "泡沫轴支撑下的上举与回落",
+    "start": 4887,
+    "duration": 36,
+    "dose": "原课未明确组数、次数或时长。",
+    "cue": "泡沫轴放在上背胸椎处，手臂向上延伸，再维持延伸感完成肩部上举与回落；不要整个人松垮。",
+    "adjust": ""
+   },
+   {
+    "key": "back-thoracic",
+    "title": "泡沫轴胸椎伸展与上背放松",
+    "start": 4934,
+    "duration": 24,
+    "dose": "原课未明确组数、次数或时长。",
+    "cue": "接上一动作，在胸椎与上背区域做小幅伸展和放松。",
+    "adjust": "不把泡沫轴直接顶在颈部或腰椎上。"
+   },
+   {
+    "key": "back-support",
+    "title": "四足支撑顶背",
+    "start": 4964,
+    "duration": 30,
+    "dose": "原课未明确组数、次数或时长。",
+    "cue": "手膝支撑，吸气时主动推地、上背撑起，呼气维持；原课说不需要来回塌背。膝盖离地是进阶。",
+    "adjust": "先保留膝盖着地，控制身体不塌落。"
+   },
+   {
+    "key": "back-wall",
+    "title": "肘撑墙对抗",
+    "start": 4998,
+    "duration": 42,
+    "dose": "原课未明确组数、次数或时长。",
+    "cue": "肘部顶墙，身体与墙相互对抗；脚离墙越远越难，靠近则容易。",
+    "adjust": "先用较近站距、轻力度；保持正常呼吸。"
+   }
+  ],
+  "change": "热身按背课原顺序；之后接你自己的辅助引体，而非原课的单臂绳索下拉，这是四日计划的器械调整。未明确剂量的动态动作可先做 1 组 6–10 次，支撑 10–15 秒，放松 20–30 秒；这些是本站补充。"
+ },
+ "UB": {
+  "title": "肩部课原版热身",
+  "bv": "BV1w9kKBfEsi",
+  "course": "三分化最后一期",
+  "start": 44,
+  "steps": [
+   {
+    "key": "shoulder-band",
+    "title": "弹力带水平外展",
+    "start": 50,
+    "duration": 36,
+    "dose": "原课：2 组，做到微微酸胀；未给固定次数。",
+    "cue": "小幅向两侧拉开，双手向两端延伸；不顶腰、不探头。",
+    "adjust": ""
+   },
+   {
+    "key": "shoulder-circle",
+    "title": "弹力带小幅绕肩",
+    "start": 90,
+    "duration": 24,
+    "dose": "原课：2 组；未给固定次数。",
+    "cue": "保持弹力带张力，小幅绕肩，不把手放得过低。",
+    "adjust": ""
+   },
+   {
+    "key": "shoulder-wall",
+    "title": "墙天使／地天使",
+    "start": 120,
+    "duration": 48,
+    "dose": "原课：2–3 组，每组做到做不动、明显酸胀。",
+    "cue": "可选墙天使或地天使；按自己的活动范围向上推手臂，维持头部与躯干位置，不强求抬得很高。",
+    "adjust": "针对你每次 24 个正式组：建议改为 2 × 8–12，保留余力，不在热身时做到力竭。此项是本站修改。"
+   },
+   {
+    "key": "shoulder-raise",
+    "title": "轻哑铃前上举激活",
+    "start": 204,
+    "duration": 48,
+    "dose": "原课：3–4 组，每组做到力竭；示范哑铃为 3 kg，不代表所有人都用 3 kg。",
+    "cue": "原课以较小幅度从身体前方向上举，躯干保持稳定，不向后仰；这属于正式推肩前的激活，不计入正式动作。",
+    "adjust": "你反馈前束较强：建议这项先省略，或只用 0–1 kg/只做 1 × 8–10；不做力竭。原版仍完整展示，此处是另列建议。"
+   }
+  ],
+  "change": "原课把肩和腿放在同一天；本站周五取肩部热身、周日用腿部课，这是日历拆分。原课墙天使及哑铃激活的力竭要求已原样标出；本站不建议在 24 个正式组前照做这部分高疲劳剂量，修改建议单列在对应动作后。"
+ },
+ "LC": {
+  "title": "腿部课原版热身",
+  "bv": "BV1Fzd2BBEdM",
+  "course": "三分化训练之腿部",
+  "start": 0,
+  "steps": [
+   {
+    "key": "legs-frog",
+    "title": "动态青蛙趴",
+    "start": 22,
+    "duration": 24,
+    "dose": "原课未明确组数、次数或时长。",
+    "cue": "膝盖分开、前臂支撑，髋部缓慢前后移动；原课提示膝盖与地面保持轻微对抗，不用腰部硬顶。",
+    "adjust": ""
+   },
+   {
+    "key": "legs-9090",
+    "title": "动态 90/90 髋部活动",
+    "start": 78,
+    "duration": 40,
+    "dose": "原课未明确组数、次数或时长。",
+    "cue": "坐成双腿约 90/90 的姿势，再进行原课示范的起落、伸髋；举手是增加难度的版本。",
+    "adjust": "先用双手辅助版本，髋部夹痛时缩小幅度。"
+   },
+   {
+    "key": "legs-balance",
+    "title": "闭眼单腿站立",
+    "start": 150,
+    "duration": 28,
+    "dose": "原课未明确组数、次数或时长。",
+    "cue": "原课示范闭眼单腿站立，随后换侧；手臂尽量不张开。",
+    "adjust": "建议站在扶手旁，先睁眼站稳再决定是否闭眼；不稳时扶住。这是本站的防跌倒调整。"
+   },
+   {
+    "key": "legs-shin",
+    "title": "泡沫轴放松小腿前侧",
+    "start": 226,
+    "duration": 24,
+    "dose": "原课未明确组数、次数或时长。",
+    "cue": "手撑前方，小腿前侧肌肉放在泡沫轴上，双腿或单腿小范围滚动；原课强调避开胫骨骨面。",
+    "adjust": ""
+   },
+   {
+    "key": "legs-calf",
+    "title": "泡沫轴放松小腿后侧",
+    "start": 267,
+    "duration": 28,
+    "dose": "原课未明确组数、次数或时长。",
+    "cue": "双手撑地，小腿后侧压轴，可叠腿增加压力，并配合勾脚、伸脚；压力过大改双腿。",
+    "adjust": ""
+   },
+   {
+    "key": "legs-ham",
+    "title": "泡沫轴放松大腿后侧",
+    "start": 322,
+    "duration": 24,
+    "dose": "原课未明确组数、次数或时长。",
+    "cue": "支点换到大腿后侧，小幅滚动，上身不要大幅后仰。",
+    "adjust": ""
+   },
+   {
+    "key": "legs-quad",
+    "title": "泡沫轴放松大腿前侧",
+    "start": 360,
+    "duration": 24,
+    "dose": "原课未明确组数、次数或时长。",
+    "cue": "俯卧支撑，将单侧大腿前侧放在轴上做短距离滚动。",
+    "adjust": ""
+   },
+   {
+    "key": "legs-adductor",
+    "title": "泡沫轴放松大腿内侧",
+    "start": 384,
+    "duration": 32,
+    "dose": "原课未明确组数、次数或时长。",
+    "cue": "一腿向侧方打开、前臂支撑，轴抵住大腿内侧，维持接触再小幅活动。",
+    "adjust": ""
+   },
+   {
+    "key": "legs-glute",
+    "title": "泡沫轴放松臀部",
+    "start": 430,
+    "duration": 30,
+    "dose": "原课未明确组数、次数或时长。",
+    "cue": "坐在泡沫轴上，调整角度放松臀部；原课提出在酸痛点反复小幅滚动。",
+    "adjust": "只保留可耐受的轻度压力，不追求最痛点；出现锐痛、麻木立即停止。此项是本站修改。"
+   },
+   {
+    "key": "legs-tfl",
+    "title": "泡沫轴放松阔筋膜张肌区域",
+    "start": 478,
+    "duration": 42,
+    "dose": "原课未明确组数、次数或时长。",
+    "cue": "侧向支撑，另一腿放在前方协助，髋外前方做短距离滚动和小幅旋转。",
+    "adjust": "不要直接碾压髋部骨点，也不以压得更痛为目标。"
+   },
+   {
+    "key": "legs-combo",
+    "title": "毛毛虫 → 弓步转体 → 后侧与内侧伸展",
+    "start": 535,
+    "duration": 60,
+    "dose": "原课明确：弓步转体一侧 5 次；后侧伸展约 20 秒，再做另一侧。内侧停留及整套轮数未明确。",
+    "cue": "先双手向前爬至支撑，再迈腿呈弓步转体；双手撑地、重心后移、勾脚伸展后侧，再转向内侧；换边完成后双手爬回。",
+    "adjust": "活动幅度以能控制、无痛为准，不为了碰地而强拉。"
+   }
+  ],
+  "change": "完整保留原课顺序及七处泡沫轴放松。原课未明确的动态动作，可先用每侧 1 组 6–8 次、平衡 10–20 秒、放松每处 20–30 秒作为起点；这些是本站补充。之后接高脚杯深蹲递增组；进入背部动作前再做该动作的轻重量热身，不重复整套背课热身。"
+ }
+};
+function renderPreparation(k){
+ const routine=originalWarmups[k]||originalWarmups.LC;
+ const base='https://www.bilibili.com/video/'+routine.bv+'/?t=';
+ const prefix=location.protocol==='file:'&&!document.querySelector('link[rel="manifest"]')?'https://shuxwang.github.io/form-training-journal/':'./';
+ return `<section class="prep original-prep"><h3>${routine.title} · 原课顺序</h3><p>来源：<a href="${base+routine.start}" target="_blank" rel="noopener noreferrer">《${routine.course}》· ${timeLabel(routine.start)} 起 ↗</a>。下面完整列出这堂课的热身动作；每步附对应演示片段和原作时间点，片段只供看动作，不代表应做的时长。</p><p class="fine">组数、次数、重量只标原课明确讲到的内容；没有明确数字就注明未明确。每项后的「本站修改」及末尾建议另列，不混入原版。热身不计入每天 6 个正式动作，也不计入打卡工作组。</p><ol class="original-warmup-steps">${routine.steps.map(st=>`<li><h4>${st.title}</h4><p><strong>原课剂量：</strong>${st.dose}</p><p><strong>原课做法：</strong>${st.cue}</p><details class="warmup-demo"><summary>▶ 查看原课演示 · ${timeLabel(st.start)}–${timeLabel(st.start+st.duration)}</summary>${renderClipPlayer('',prefix+'warmup17-'+st.key+'.mp4',base+st.start,st.title)}<p class="fine">谭成义《${routine.course}》原片节选 · ${timeLabel(st.start)}–${timeLabel(st.start+st.duration)}</p></details>${st.adjust?`<div class="warmup-adjust"><strong>本站修改／补充建议：</strong>${st.adjust}</div>`:''}</li>`).join('')}</ol><details class="warmup-adjust"><summary>本站对你的调整与未注明剂量的起点（非原课）</summary><p>${routine.change}</p><p>若身体仍冷，可先轻走或单车 3–5 分钟；这是本站额外建议。原课没提供适用于你的统一工作重量百分比表，下方各正式动作的热身公斤数是本站按你的计划工作重量换算，不是作者原话。辅助引体／双杠以辅助 35 kg 为起点，热身辅助 50 kg × 6 → 45 kg × 3，均需按机器档位和当天状态调整。</p><p>实际执行时，保留轻松、可控、无痛的范围；一旦出现疼痛、头晕或明显失稳就停止，不以完成原课剂量为由硬撑。</p></details><div class="banner">完成动作准备后，进入当天第一个正式动作的递增热身。下方重量计算标为「本站补充」，与上方「原课」分开。</div></section>`;
+}
 function warmupSpec(id){
  if(exercises[id].assistance)return {assistance:true,steps:[[15,6],[10,3]],preface:'你当前的起点是辅助 35 kg、4 × 8。热身先增大辅助配重，轻松排练；辅助数值越大越省力。工作组仍留约 2 次余力，若做不到 8 次标准动作，增加一档辅助。'};
  if(id==='barbellbench')return {steps:[[.4,8],[.6,5],[.8,3]],bar:true,preface:'先用实际空杆轻松做 8–10 次，再按当天工作总重递增。重量包含杠铃，不套用此前单只哑铃的公斤数。'};
@@ -1135,7 +1448,7 @@ function warmupResult(id,v){
  if(!rows.length)return `<p>${spec.preface}</p><p>当前档距下没有可计算的更轻负重。选健身房实际可用的最轻档做一组轻松试做；如果仍接近工作重量，减少次数，不必凑热身组数。</p>`;
  return `<p>${spec.preface}</p>${rows.map((r,i)=>`<div class="warmup-step"><span>热身 ${i+1} · ${r.label}</span><b>${r.kg} kg × ${r.reps} 次</b></div>`).join('')}<p class="fine">向下取到可用档位；重复重量合并。${spec.bar?'公斤数含杠；每侧加片 =（总重 − 杠重）÷ 2。':'公斤口径与下方工作组一致，哑铃卧推／侧平举／弯举按每只，分腿蹲按双手总重。'}机架配重不同，不跨器械比较。</p>`;
 }
-function renderWarmup(id,l){const spec=warmupSpec(id),v=warmupValues(id,l);return `<div class="warmup-box"><h5>先热身，再做工作组 · 热身不计入打卡组数</h5>${spec.steps.length?`<div class="warmup-inputs"><label class="field">${spec.assistance?'计划辅助配重 / kg':'计划工作重量 / kg'}<input type="number" min="0" max="1000" step="0.5" data-warmup-id="${id}" data-warmup-field="work" value="${esc(v.work)}" placeholder="填你的工作重量"></label><label class="field">器械重量档距 / kg<input type="number" min="0.5" max="100" step="0.5" data-warmup-id="${id}" data-warmup-field="increment" value="${esc(v.increment)}"></label>${spec.bar?`<label class="field">实际空杆重量 / kg<input type="number" min="1" max="50" step="0.5" data-warmup-id="${id}" data-warmup-field="bar" value="${esc(v.bar)}"></label>`:''}</div>`:''}<div class="warmup-output" id="warmup-${id}">${warmupResult(id,v)}</div><p class="fine">${spec.steps.length?'轻热身组间休息 45–60 秒；最后热身组后复合动作休息 90–120 秒，孤立动作约 60 秒。每组至少保留 4 次余力。'+(spec.assistance?'感觉沉重时增加辅助配重。':'感觉沉重时降低负重。哑铃档距按每只计算，杠铃档距按两侧合计计算。')+'请按场馆实际器械调整。':''}</p></div>`}
+function renderWarmup(id,l){const spec=warmupSpec(id),v=warmupValues(id,l);return `<div class="warmup-box"><h5>正式动作递增热身 · 本站补充</h5><p class="fine">以下百分比、公斤数和次数是按你的工作重量制定的建议，原课未提供这张统一处方；热身不计入工作组。</p>${spec.steps.length?`<div class="warmup-inputs"><label class="field">${spec.assistance?'计划辅助配重 / kg':'计划工作重量 / kg'}<input type="number" min="0" max="1000" step="0.5" data-warmup-id="${id}" data-warmup-field="work" value="${esc(v.work)}" placeholder="填你的工作重量"></label><label class="field">器械重量档距 / kg<input type="number" min="0.5" max="100" step="0.5" data-warmup-id="${id}" data-warmup-field="increment" value="${esc(v.increment)}"></label>${spec.bar?`<label class="field">实际空杆重量 / kg<input type="number" min="1" max="50" step="0.5" data-warmup-id="${id}" data-warmup-field="bar" value="${esc(v.bar)}"></label>`:''}</div>`:''}<div class="warmup-output" id="warmup-${id}">${warmupResult(id,v)}</div><p class="fine">${spec.steps.length?'轻热身组间休息 45–60 秒；最后热身组后复合动作休息 90–120 秒，孤立动作约 60 秒。每组至少保留 4 次余力。'+(spec.assistance?'感觉沉重时增加辅助配重。':'感觉沉重时降低负重。哑铃档距按每只计算，杠铃档距按两侧合计计算。')+'请按场馆实际器械调整。':''}</p></div>`}
 document.addEventListener('input',e=>{
  const t=e.target,id=t.dataset.warmupId;if(!id)return;
  if(!t.validity.valid){$('#warmup-'+id).textContent='请在标示范围内输入有效重量。';return}
