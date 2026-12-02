@@ -17,7 +17,7 @@
 .phone-guide{margin:0 0 18px;padding:12px 16px;background:#edf1e6;border-radius:12px;font-size:12px}.phone-guide summary{cursor:pointer;font-weight:600}.phone-guide span{display:block;font-size:10px;color:#72816a;font-weight:400}.phone-guide p{margin:8px 0;color:#64745b}
 .cloud-bar{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:18px 20px;background:#e5edda;border:1px solid #ccdabd;border-radius:14px;margin-bottom:17px}.cloud-bar strong{font-size:13px;overflow-wrap:anywhere}.cloud-bar p{font-size:11px;color:#5b7051;margin:5px 0 0}.cloud-buttons{display:flex;flex-wrap:wrap;gap:7px}.cloud-buttons [hidden]{display:none!important}#conflict-items{display:grid;gap:17px}#conflict-items small{display:block;white-space:pre-wrap;overflow-wrap:anywhere}#cloud-auth .field input{font-size:16px}@media(max-width:700px){.cloud-bar{display:block;padding:15px}.cloud-buttons{margin-top:12px}.cloud-bar strong{font-size:12px}.cloud-bar p{font-size:11px}}
 .tan-lesson{margin:10px 0 6px;padding:9px 12px;border-left:3px solid #597756;background:#f0f4ec;border-radius:4px;max-width:100%;overflow-wrap:anywhere}.tan-lesson a,.tan-library a{color:#234f3a;font-weight:650}.tan-lesson small{display:block;font-size:11px;color:#54634f;margin:3px 0}.tan-lesson p,.tan-library li p{font-size:13px;line-height:1.55;margin:4px 0}.tan-library ol{list-style:none;padding-left:0}.tan-library li{margin:12px 0}
-.clip-box summary{cursor:pointer;color:#234f3a;font-size:14px;font-weight:650;padding:7px 0}.clip-box video{display:block;width:100%;max-height:380px;background:#101611;border-radius:8px;margin:7px 0}.clip-box[open] summary{margin-bottom:4px}
+.clip-box summary{cursor:pointer;color:#234f3a;font-size:14px;font-weight:650;padding:7px 0}.clip-box video{display:block;width:100%;max-height:380px;background:#101611;border-radius:8px;margin:7px 0}.clip-box h5{margin:12px 0 6px;font-size:14px}.clip-player video{aspect-ratio:16/9;object-fit:contain}.clip-status{margin:6px 0}
 </style>
 </head>
 <body>
@@ -60,7 +60,7 @@ const dayDiff=(a,b)=>Math.round((Date.UTC(...a.split('-').map((n,i)=>+n-(i===1?1
 const weekdays=['周日','周一','周二','周三','周四','周五','周六'];
 const exercises={
  barbellbench:{"name": "平板杠铃卧推", "sets": 4, "reps": "8–12", "rest": 180, "note": "记录杠铃总重，包含空杆。双脚踩稳，臀部贴凳，肩胛稳定。拇指环握杠铃，在肩部舒适的范围控制下放和推起。保留约 2 次余力，使用安全杆或可靠保护。", "alt": "没有保护条件时用平板哑铃卧推，备注单只重量"},
- assistedDip:{"name": "辅助双杠臂屈伸", "sets": 4, "reps": "8–12", "rest": 120, "assistance": true, "note": "以你当前辅助 35 kg、4 × 8 为起点。握稳把手，膝盖放好辅助垫，躯干微前倾，在肩部舒适的深度下放，再平稳推起。记录辅助配重，数值越大越省力。", "alt": "辅助器械被占时做高位向下夹胸，备注单侧配重"},
+ assistedDip:{"name": "辅助双杠臂屈伸", "sets": 4, "reps": "8–12", "rest": 120, "assistance": true, "note": "以你当前辅助 35 kg、4 × 8 为起点。握稳把手，膝盖放好辅助垫，躯干微前倾，在肩部舒适的深度下放，再平稳推起。记录辅助配重，数值越大越省力。", "alt": "辅助器械被占时做固定推胸机，备注机型与配重"},
  singlepulldown:{"name": "单臂绳索斜向下拉", "sets": 4, "reps": "10–12 / 侧", "rest": 90, "note": "高滑轮配单把手，坐稳或采用半跪姿，空闲手扶稳。躯干固定，肘沿斜下方向拉近身侧，回程控制伸展。两侧完成算一组，记录单侧配重。", "alt": "单臂器械下拉，备注机型与单侧配重"},
  singlerow:{"name": "单臂器械划船", "sets": 4, "reps": "8–12 / 侧", "rest": 120, "note": "优先用带胸垫、左右独立活动的划船机。胸贴垫，肘靠近身侧向后拉，回程保持躯干稳定。先做控制较弱侧，另一侧匹配次数。两侧完成算一组，记录单侧配重。", "alt": "单手扶凳哑铃划船，记录该哑铃重量"},
  assistedPullup:{"name": "辅助引体向上", "sets": 4, "reps": "8–12", "rest": 150, "assistance": true, "note": "以你当前辅助 35 kg、4 × 8 为起点。握距舒适，膝垫放稳，躯干轻收紧，肘向下带动身体上升，控制下降。避免蹬垫、摆腿或伸脖子凑次数。记录辅助配重，数值越大越省力。", "alt": "中立握高位下拉，备注器械配重"},
@@ -95,8 +95,8 @@ const exercises={
  fly:{name:'蝴蝶机夹胸',sets:4,reps:'10–15',rest:90,note:'座位调至把手约胸部高度，肩膀不前顶；只打开到无痛且可控的范围，合拢不撞配重。记录配重标示。',alt:'绳索夹胸'},
  incline:{name:'上斜哑铃卧推',sets:4,reps:'10–12',rest:150,note:'凳面约 15–30°，肩胛稳定，缓慢下放；不要为了加重缩短幅度。每侧哑铃重量。',alt:'上斜器械推胸'},
  pulldown:{name:'高位下拉',sets:4,reps:'8–12',rest:120,note:'先让肩膀远离耳朵，肘向身体两侧下拉。避免后仰甩动，不做颈后下拉。',alt:'辅助引体向上'},
- chestrow:{name:'胸托划船',sets:4,reps:'8–12',rest:120,note:'本轮用开肘方式练中上背，胸贴支撑垫，肘向侧后方拉。回程控制伸展，避免抬胸顶腰。器械记录配重，双哑铃版本记录单只重量。',alt:'坐姿绳索划船'},
- lateral:{name:'哑铃侧平举',sets:4,reps:'12–20',rest:75,note:'轻微屈肘，抬至接近肩高即可；控制下放，避免借腰摆动。记录单只哑铃重量。',alt:'绳索侧平举'},
+ chestrow:{name:'胸托划船',sets:4,reps:'8–12',rest:120,note:'本轮用开肘方式练中上背，胸贴支撑垫，肘向侧后方拉。回程控制伸展，避免抬胸顶腰。器械记录配重，双哑铃版本记录单只重量。',alt:'上斜凳胸托哑铃划船，记录单只重量'},
+ lateral:{name:'哑铃侧平举',sets:4,reps:'12–20',rest:75,note:'轻微屈肘，抬至接近肩高即可；控制下放，避免借腰摆动。记录单只哑铃重量。',alt:'固定侧平举机，记录器械配重'},
  triceps:{name:'绳索下压',sets:4,reps:'10–15',rest:75,note:'上臂基本固定在身体两侧，肘伸直但不要猛锁关节。',alt:'器械臂屈伸'},
  curl:{name:'哑铃弯举',sets:4,reps:'10–15',rest:75,note:'上臂保持稳定，全程控制，不借身体后仰。记录单只哑铃重量。',alt:'绳索弯举'},
  squat:{name:'杠铃深蹲',sets:4,reps:'6–10',rest:180,note:'使用安全杆，先逐级热身；腹部撑紧，膝与脚尖同向，下蹲至可控且无痛的深度。记录含杠总重量。',alt:'哈克深蹲或高脚杯深蹲'},
@@ -106,7 +106,7 @@ const exercises={
  crunch:{name:'绳索卷腹',sets:4,reps:'12–15',rest:60,note:'用肋骨靠近骨盆的动作卷腹，不靠手臂下拉或大幅屈髋。',alt:'仰卧卷腹（自重填 0 kg）'},
  bench:{name:'平板哑铃卧推',sets:4,reps:'8–12',rest:150,note:'双脚稳定，肩胛后收下沉，肘与躯干约 45–60°。避免孤立训练时力竭卡住。记录单只哑铃重量。',alt:'器械推胸'},
  row:{name:'坐姿绳索划船',sets:4,reps:'8–12',rest:120,note:'脊柱保持稳定，肘向后带动，拉到下胸附近；不要来回甩动上身。',alt:'胸托器械划船'},
- neutral:{name:'中立握高位下拉',sets:4,reps:'10–12',rest:120,note:'选择舒适握距，躯干轻微后倾并固定；在不耸肩的范围控制全程。',alt:'辅助中立握引体向上'},
+ neutral:{name:'中立握高位下拉（固定下拉机）',sets:4,reps:'10–12',rest:120,note:'用带座位和压腿垫的固定高位下拉机，无需龙门架。调好压腿垫，选择掌心相对的舒适握距，躯干轻微后倾并固定；控制回程。记录器械配重。',alt:'辅助中立握引体向上'},
  rear:{name:'反向蝴蝶机',sets:4,reps:'12–20',rest:75,note:'胸部贴垫、肘微屈，向两侧打开；以肩后束发力，避免过度夹背或耸肩。',alt:'绳索反向飞鸟'},
  legpress:{name:'腿举',sets:2,reps:'10–15',rest:150,note:'下背与骨盆贴靠垫；下放至骨盆即将卷起前，推起不猛锁膝。固定使用同一器械记录配重。',alt:'哈克深蹲'},
  split:{name:'保加利亚分腿蹲',sets:2,reps:'8–12 / 侧',rest:120,note:'先用自重找稳定性，前脚全脚掌着地；两侧分别做满目标次数算一组，记录双手总负重。',alt:'扶架反向箭步蹲'},
@@ -121,15 +121,15 @@ const previousTrainingDays={
 };
 const sessions={
  UA:{title:'胸肩＋腹',focus:'平板杠铃卧推 · 上斜 · 辅助双杠 · 中束',time:'约 80–100 分钟（含热身）',ids:["barbellbench","incline","assistedDip","lateral","pronecurl","floorcrunch"]},
- UC:{title:'背后束＋腹',focus:'单臂下拉 · 单臂划船 · 辅助引体 · 后束',time:'约 75–95 分钟（含热身）',ids:["singlepulldown","singlerow","assistedPullup","rearDB","kneeraise"]},
- UB:{title:'肩背＋腹',focus:'推肩 · 后束提拉 · 侧平举 · 胸托划船',time:'约 70–90 分钟（含热身）',ids:["dbpress","rearrow","lateral","chestrow","declinecrunch"]},
- LC:{title:'腿背＋腹',focus:'高脚杯深蹲 · 罗马尼亚硬拉 · 对握下拉',time:'约 75–95 分钟（含热身）',ids:["gobletsquat","rdl","neutral","chestrow","kneeraise"]},
+ UC:{title:'背后束＋腹',focus:'辅助引体 · 单臂划船 · 固定下拉机 · 后束',time:'约 85–105 分钟（含热身）',ids:["assistedPullup","singlerow","neutral","rearDB","floorcrunch","kneeraise"]},
+ UB:{title:'肩背＋腹',focus:'推肩 · 后束提拉 · 侧平举 · 胸托划船',time:'约 80–100 分钟（含热身）',ids:["dbpress","rearrow","lateral","chestrow","pronecurl","declinecrunch"]},
+ LC:{title:'腿背＋腹',focus:'高脚杯深蹲 · 罗马尼亚硬拉 · 对握下拉',time:'约 85–105 分钟（含热身）',ids:["gobletsquat","rdl","neutral","chestrow","lateral","kneeraise"]},
  LA:{title:'下肢 A（旧版）',focus:'历史训练记录',time:'按原记录',ids:['squat','rdl','legcurl','calf','crunch']},
  LB:{title:'下肢 B（旧版）',focus:'历史训练记录',time:'按原记录',ids:['legpress','split','hip','legcurl','calf','deadbug']},
  REST:{title:'主动恢复',focus:'步行 · 轻活动 · 充足睡眠',time:'20–30 分钟',ids:[]}
 };
 const order=['UA','UC','UB','LC'];
-function defaults(){return {version:1,programRevision:15,profile:{age:22,height:185,weight:90,start:today(),calories:2700,protein:180,days:[2,3,5,0]},logs:{}}}
+function defaults(){return {version:1,programRevision:16,profile:{age:22,height:185,weight:90,start:today(),calories:2700,protein:180,days:[2,3,5,0]},logs:{}}}
 let state=defaults(),loadFailed=false,storageOK=true;
 try{const raw=localStorage.getItem(KEY);if(raw){const val=JSON.parse(raw);if(!validateState(val))throw Error('invalid');state=migrate(val)}}catch(e){storageOK=false;loadFailed=true}
 let selected=today(),page='today',planSession='UA',calendarMonth=selected.slice(0,7),toastTimeout,confirmAction;
@@ -146,7 +146,7 @@ function save(){if(loadFailed){toast('原记录读取失败，暂未覆盖。请
 function toast(msg){$('#toast').textContent=msg;$('#toast').classList.add('show');clearTimeout(toastTimeout);toastTimeout=setTimeout(()=>$('#toast').classList.remove('show'),3500)}
 function scheduled(date){const i=[2,3,5,0].indexOf(parseDate(date).getDay());return i<0?'REST':order[i]}
 function sessionFor(date){return scheduled(date)}
-function newLog(date){const session=scheduled(date);return {session,programRevision:15,ids:[...sessions[session].ids],checked:false,habits:{},note:'',measures:{},sets:{},warmups:{}}}
+function newLog(date){const session=scheduled(date);return {session,programRevision:16,ids:[...sessions[session].ids],checked:false,habits:{},note:'',measures:{},sets:{},warmups:{}}}
 function logFor(date,create=false){if(!state.logs[date]&&create)state.logs[date]=newLog(date);return state.logs[date]||newLog(date)}
 function week(date=selected){return Math.max(1,Math.floor(dayDiff(date,state.profile.start)/7)+1)}
 function phase(date=selected){const w=week(date);if(w<=2)return {name:'完整组数 · 校准负重',rir:'保留 2–3 次余力',n:0};if(w<=5)return {name:'稳步加量',rir:'保留 2 次余力',n:1};if(w===6||w===12)return {name:w===6?'减量恢复':'减量与复盘',rir:'保留 4 次余力',n:w===6?2:3};if(w<=12)return {name:'渐进增肌',rir:'保留 1–2 次余力',n:3};return {name:'周期完成 · 待复盘',rir:'保留 3 次余力',n:3}}
@@ -175,7 +175,7 @@ function renderToday(){const p=phase(),w=week(),l=logFor(selected),s=l.session==
  ${logNotice(l)}${renderPlanAccess()}<section class="hero"><div class="hero-copy"><div class="eyebrow">12 WEEKS · BUILD WITH INTENT</div><h2>更宽的肩背，更扎实的自己。</h2><p>周二以平板杠铃卧推为主项，周三练辅助引体，周五专练肩部，周日安排腿部。每周比较腰围与晨重均值，观察减脂进展。</p><div class="hero-tags"><span>每周 4 次力量</span><span>上肢 3 次 / 腿部 1 次</span><span>${p.name}</span></div></div><div class="hero-number"><strong>${String(Math.min(12,w)).padStart(2,'0')}<span> / 12</span></strong><small>${w>12?'本周期已结束':'WEEK / 当前周次'}</small><div class="phase-line"><i style="width:${Math.min(w/12*100,100)}%"></i></div></div></section>
  <section class="stats" aria-label="训练概览"><div class="stat"><div class="stat-label">本周力量训练 <span>↗</span></div><div class="stat-value">${weekCount(selected)}<small>/ 4 次</small></div><div class="stat-foot">周一至周日 · 已完成打卡</div></div><div class="stat"><div class="stat-label">连续打卡 <span>◷</span></div><div class="stat-value">${streak()}<small>天</small></div><div class="stat-foot">截至今天 · 含恢复日</div></div><div class="stat"><div class="stat-label">${wt?'最近记录体重':'起始体重'} <span>↔</span></div><div class="stat-value">${wt?wt[1].measures.weight:state.profile.weight}<small>kg</small></div><div class="stat-foot">${wt?wt[0]+' · 关注周均值':'不是体脂估计 · 需实际测量'}</div></div><div class="stat"><div class="stat-label">今日蛋白目标 <span>＋</span></div><div class="stat-value">${state.profile.protein}<small>g</small></div><div class="stat-foot">分配到 3–5 餐更容易达标</div></div></section>
  <div class="columns"><section><div class="section-heading"><h2>${selected===today()?'今天的安排':'这一天的安排'}</h2><span>${selected.replaceAll('-','.')} · ${weekdays[parseDate(selected).getDay()]}</span></div><p class="fine">下列名称为固定计划；“已记录…”表示当时实际记录，两者分开显示。周期开始日期只决定周次，不改变星期安排。</p><div class="week-strip">${Array.from({length:7},(_,i)=>{const d=addDays(start,i);return `<button class="day ${d===selected?'active':''} ${state.logs[d]?.checked?'done':''}" data-date="${d}"  aria-label="${d} ${sessions[sessionFor(d)].title}${state.logs[d]?.checked?' 已打卡':''}"><span>${weekdays[parseDate(d).getDay()]}</span><strong>${parseDate(d).getDate()}</strong><span>${sessionFor(d)==='REST'?(parseDate(d).getDay()===1?'休息':'恢复'):sessions[sessionFor(d)].title}</span><i></i>${state.logs[d]&&state.logs[d].session!==scheduled(d)?`<span class="actual-log">已记录：${loggedTitle(state.logs[d])}</span>`:''}</button>`}).join('')}</div>
- <article class="card"><div class="session-top"><div><div class="eyebrow">${l.session==='REST'?'RECOVERY DAY':'TODAY’S WORKOUT'}</div><h3>${l.programRevision<15?loggedTitle(l):s.title} <span class="pill">${l.checked?'已打卡':'第 '+Math.min(w,12)+' 周'}</span></h3><p>${l.programRevision<15?'以下保留当时记录的动作，当前计划请见上方入口':s.focus+' · '+s.time}</p></div><span class="pill">${l.programRevision<15?'旧版实际记录':state.logs[selected]&&l.session!==scheduled(selected)?'原有记录':'按固定周表执行'}</span></div>
+ <article class="card"><div class="session-top"><div><div class="eyebrow">${l.session==='REST'?'RECOVERY DAY':'TODAY’S WORKOUT'}</div><h3>${l.programRevision<16?loggedTitle(l):s.title} <span class="pill">${l.checked?'已打卡':'第 '+Math.min(w,12)+' 周'}</span></h3><p>${l.programRevision<16?'以下保留当时记录的动作，当前计划请见上方入口':s.focus+' · '+s.time}</p></div><span class="pill">${l.programRevision<16?'旧版实际记录':state.logs[selected]&&l.session!==scheduled(selected)?'原有记录':'按固定周表执行'}</span></div>
  ${selected<state.profile.start?'<div class="warmup">此日期在周期开始前：周表仍显示固定计划；可补记实际发生的训练，未训练就不打卡。</div>':''}
  ${l.session==='REST'?`<div class="rest"><div class="rest-symbol" aria-hidden="true">◌</div><h3>恢复，也是计划的一部分。</h3><p>周一留给组会；周四、周六做轻有氧。今天不安排力量训练。全周计划始终可查看。</p><div class="rest-list">${parseDate(selected).getDay()===1?'① 周一休息／组会：只保留日常步行，不额外练力量或安排有氧。':'① 周四／周六恢复：步行或骑车 20–30 分钟，保持能说完整句子的强度。'}<br>② 肩部绕环 10 次 / 侧、扶墙踝关节前移 10 次 / 侧、站姿髋铰链 10 次，各一组，动作轻柔无痛。<br>③ 照常吃够蛋白，保证 7–9 小时睡眠。</div></div>`:`<div class="warmup"><strong>固定安排</strong> · 周一休息／组会 / 周二胸肩＋腹 / 周三背后束＋腹 / 周四恢复 / 周五肩背＋腹 / 周六恢复 / 周日腿背＋腹。<br><strong>本周强度</strong> · ${p.rir}。${w<=2?'按完整组数训练，先校准工作重量，不急于力竭。':w===6||w===12?'工作组约减半，重量可降 10–15%，不追求力竭。':'动作稳定优先；复合动作不强行做到力竭。'}</div>${renderPreparation(l.session)}<div id="set-progress" class="fine">已完成 ${count} / ${total} 组 · 重量按动作提示的口径记录</div><div class="progressbar"><i id="set-progress-bar" style="width:${total?count/total*100:0}%"></i></div>${sessionIds(l).map((id,i)=>renderExercise(id,i,l)).join('')}`}
  ${renderRetainedSets(l)}<div class="workout-footer"><label class="field" for="daily-note">训练感受 / 下次提醒</label><textarea id="daily-note" maxlength="5000" placeholder="例如：卧推还剩 2 次余力，下次保持重量。">${esc(l.note)}</textarea><div class="checkin-row"><small id="save-hint">${storageOK?'填写后自动保存；完成后点击打卡。':'当前记录仅暂存在页面，请导出。'}</small><button class="btn ${l.checked?'secondary':''}" data-action="checkin">${l.checked?'✓ 已打卡 · 撤销':'完成今日打卡 ↗'}</button></div></div></article></section>
@@ -712,12 +712,29 @@ const programLessons={
  }
 };
 
+function mobileMedia(filename){return (location.protocol==='file:'&&!document.querySelector('link[rel="manifest"]')?'https://shuxwang.github.io/form-training-journal/':'./')+'mobile16-'+filename}
+function renderClipPlayer(id,media,original){
+ const poster=media.replace(/\.mp4$/,'.jpg');
+ return `<div class="clip-player"><video controls playsinline webkit-playsinline preload="none" poster="${poster}" aria-label="${exercises[id].name}教学片段" src="${media}"></video><button class="btn small" data-action="play-clip">▶ 播放教学视频</button><p class="clip-status fine" role="status">点击播放，视频需要联网加载。</p><p class="fine"><a target="_blank" rel="noopener noreferrer" href="${media}">单独打开视频 ↗</a> · <a target="_blank" rel="noopener noreferrer" href="${original}">打开 B 站原作 ↗</a></p></div>`;
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-action="play-clip"]');if(!b)return;
+ const box=b.closest('.clip-player'),v=box.querySelector('video'),status=box.querySelector('.clip-status');
+ document.querySelectorAll('video').forEach(other=>{if(other!==v)other.pause()});
+ if(v.error)v.load();status.textContent='正在加载视频…';
+ const attempt=v.play();if(attempt)attempt.catch(()=>{status.textContent='暂时无法播放。请重试，或点击下方“单独打开视频 / 打开 B 站原作”。'});
+});
+for(const event of ['playing','waiting','stalled','error'])document.addEventListener(event,e=>{
+ if(e.target.tagName!=='VIDEO')return;
+ const status=e.target.closest('.clip-player')?.querySelector('.clip-status');if(!status)return;
+ status.textContent=event==='playing'?'正在播放；可点右下角全屏。':event==='error'?'视频加载失败，请点击下方单独打开视频或 B 站原作。':'正在缓冲；长时间无画面可点击下方单独打开视频或 B 站原作。';
+},true);
 function renderProgramLesson(id){
  const lesson=programLessons[id];
- const media=location.protocol==='file:'&&!document.querySelector('link[rel="manifest"]')?'https://shuxwang.github.io/form-training-journal/'+lesson.file:'./'+lesson.file;
- return '<div class="tan-lesson"><details class="clip-box"><summary>▶ 播放教学片段 · '+lesson.duration+' 秒</summary><p>'+lesson.kind+' · '+lesson.label+'</p><video controls playsinline preload="none" aria-label="'+exercises[id].name+'教学片段" src="'+media+'"></video><small>谭成义原作品 · '+timeLabel(lesson.start)+'–'+timeLabel(lesson.start+lesson.duration)+' · <a target="_blank" rel="noopener noreferrer" href="https://www.bilibili.com/video/'+lesson.bv+'/?t='+lesson.start+'">B 站原作 ↗</a></small></details><p>'+lesson.cue+'</p></div>';
+ const media=mobileMedia(lesson.file);
+ return '<div class="tan-lesson"><section class="clip-box"><h5>教学视频 · '+lesson.duration+' 秒</h5><p>'+lesson.kind+' · '+lesson.label+'</p>'+renderClipPlayer(id,media,'https://www.bilibili.com/video/'+lesson.bv+'/?t='+lesson.start)+'<small>谭成义原作品 · '+timeLabel(lesson.start)+'–'+timeLabel(lesson.start+lesson.duration)+' · <a target="_blank" rel="noopener noreferrer" href="https://www.bilibili.com/video/'+lesson.bv+'/?t='+lesson.start+'">B 站原作 ↗</a></small></section><p>'+lesson.cue+'</p></div>';
 }
-function renderProgramSources(){return "\n<article class=\"card prose program-sources\"><h3>完整课程依据与四日改编</h3><p>已筛查作者主页全部 206 条投稿目录，重点核对增肌计划、三分化课程及训练安排讲解。这里按你每周四练、背肩腹优先和常规每动作 4 组编排。</p>\n<details><summary>查看原课安排与本周调整</summary><table class=\"research-table\"><thead><tr><th>完整课程</th><th>原课安排</th><th>本周采用</th></tr></thead><tbody>\n<tr><td>《第一期正式训练》<br><a href=\"https://www.bilibili.com/video/BV1adDsBUELf/?t=0\" target=\"_blank\" rel=\"noopener noreferrer\">平板卧推起始 · 0:00 ↗</a></td><td>平板杠铃卧推 → 上斜哑铃卧推 → 双杠臂屈伸，再加手臂和肩部辅助。主项强调保留约 2 次余力。</td><td>周二按这个胸部顺序。双杠使用你现有的辅助器械，辅助 35 kg 起步。</td></tr>\n<tr><td>《三分化第二期背部，二头》<br><a href=\"https://www.bilibili.com/video/BV1ofdnBZEi3/?t=0\" target=\"_blank\" rel=\"noopener noreferrer\">单臂下拉起始 · 0:00 ↗</a></td><td>单臂绳索下拉 → 单臂器械划船 → 对握下拉 → 开肘划船 → 二头。</td><td>周三先做两项单臂训练，第三项换成你正在练的辅助引体。对握下拉安排周日，开肘胸托划船放周五和周日。</td></tr>\n<tr><td>《三分化最后一期》<br><a href=\"https://www.bilibili.com/video/BV1w9kKBfEsi/?t=319\" target=\"_blank\" rel=\"noopener noreferrer\">肩部顺序 · 5:19 ↗</a></td><td>推肩 → 后束提拉 → 侧平举。原课允许按需要选择坐姿推肩。</td><td>周五采用坐姿哑铃推肩、胸托后束提拉、侧平举的顺序。肩部主课集中在这一天。</td></tr>\n<tr><td>《增肌三分化之胸肩训练》<br><a href=\"https://www.bilibili.com/video/BV16D1rzEE81/?t=2277\" target=\"_blank\" rel=\"noopener noreferrer\">胸部训练量 · 37:57 ↗</a></td><td>胸部三个动作，通常 9–12 个工作组。整课六个动作，通常各三组；最后一项允许按需要选前束或后束。</td><td>周二胸部为 3 × 4，共 12 组。按你中后束偏弱的反馈安排后束训练，肩部主要训练量分到周五。</td></tr>\n<tr><td>《三分化训练之腿部》<br><a href=\"https://www.bilibili.com/video/BV1Fzd2BBEdM/?t=2050\" target=\"_blank\" rel=\"noopener noreferrer\">高脚杯替代 · 34:10 ↗</a></td><td>原课包含单腿训练、颈前深蹲及罗马尼亚硬拉，并提供高脚杯深蹲替代。</td><td>周日取高脚杯深蹲和罗马尼亚硬拉两项，各 4 组。使用能维持动作质量的重量。</td></tr>\n</tbody></table></details>\n<details><summary>组数、次数与恢复如何落到这周</summary><p>这些课程出现过每动作 3–4 组，以及按能力选择动作、休息和次数的安排。本站常规每项 4 组，周二 24 组，其余三天各 20 组。每组通常留 2 次余力。卧推采用 8–12 次区间，按四组完成质量逐步加重。</p><p>二头集中到周二，辅助引体安排周三，腹部每个训练日一项。这些是结合你四天日历和重点做的编排。辅助引体与双杠从辅助 35 kg、4 × 8 起步；辅助配重越大越省力。四组达到次数上限且仍有余力，再减少一档辅助。</p><p>第 6、12 周安排减量。前两周先确认能恢复，若连续两次同动作明显退步或酸痛影响下一次训练，先降低负重，必要时提前减量。<a href=\"https://www.bilibili.com/video/BV15iQeB7Epq/?t=762\" target=\"_blank\" rel=\"noopener noreferrer\">重量与恢复讲解 · 12:42 ↗</a></p><p>他在计划逻辑课中也建议按个人薄弱部位调整组合。<a href=\"https://www.bilibili.com/video/BV1EfxK67E3g/?t=785\" target=\"_blank\" rel=\"noopener noreferrer\">训练计划调整 · 13:05 ↗</a></p></details>\n<p class=\"fine\">腹部结合支撑举膝、垫上卷腹与下斜卷腹。<a href=\"https://www.bilibili.com/video/BV1dtyzzaErv/?t=82\" target=\"_blank\" rel=\"noopener noreferrer\">进阶腹部教学 · 1:22 ↗</a> · 核对日期 2026-12-02</p></article>\n";}
+function renderProgramSources(){return "\n<article class=\"card prose program-sources\"><h3>完整课程依据与四日改编</h3><p>已筛查作者主页全部 206 条投稿目录，重点核对增肌计划、三分化课程及训练安排讲解。这里按你每周四练、背肩腹优先和常规每动作 4 组编排。</p>\n<details><summary>查看原课安排与本周调整</summary><table class=\"research-table\"><thead><tr><th>完整课程</th><th>原课安排</th><th>本周采用</th></tr></thead><tbody>\n<tr><td>《第一期正式训练》<br><a href=\"https://www.bilibili.com/video/BV1adDsBUELf/?t=0\" target=\"_blank\" rel=\"noopener noreferrer\">平板卧推起始 · 0:00 ↗</a></td><td>平板杠铃卧推 → 上斜哑铃卧推 → 双杠臂屈伸，再加手臂和肩部辅助。主项强调保留约 2 次余力。</td><td>周二按这个胸部顺序。双杠使用你现有的辅助器械，辅助 35 kg 起步。</td></tr>\n<tr><td>《三分化第二期背部，二头》<br><a href=\"https://www.bilibili.com/video/BV1ofdnBZEi3/?t=0\" target=\"_blank\" rel=\"noopener noreferrer\">单臂下拉起始 · 0:00 ↗</a></td><td>单臂绳索下拉 → 单臂器械划船 → 对握下拉 → 开肘划船 → 二头。</td><td>按你的器械条件改为辅助引体 → 单臂器械划船 → 固定高位下拉机，不需要龙门架。开肘胸托划船放周五和周日。这是个性化调整，不是原课原样照搬。</td></tr>\n<tr><td>《三分化最后一期》<br><a href=\"https://www.bilibili.com/video/BV1w9kKBfEsi/?t=319\" target=\"_blank\" rel=\"noopener noreferrer\">肩部顺序 · 5:19 ↗</a></td><td>推肩 → 后束提拉 → 侧平举。原课允许按需要选择坐姿推肩。</td><td>周五采用坐姿哑铃推肩、胸托后束提拉、侧平举的顺序。肩部主课集中在这一天。</td></tr>\n<tr><td>《增肌三分化之胸肩训练》<br><a href=\"https://www.bilibili.com/video/BV16D1rzEE81/?t=2277\" target=\"_blank\" rel=\"noopener noreferrer\">胸部训练量 · 37:57 ↗</a></td><td>胸部三个动作，通常 9–12 个工作组。整课六个动作，通常各三组；最后一项允许按需要选前束或后束。</td><td>周二胸部为 3 × 4，共 12 组。按你中后束偏弱的反馈安排后束训练，肩部主要训练量分到周五。</td></tr>\n<tr><td>《三分化训练之腿部》<br><a href=\"https://www.bilibili.com/video/BV1Fzd2BBEdM/?t=2050\" target=\"_blank\" rel=\"noopener noreferrer\">高脚杯替代 · 34:10 ↗</a></td><td>原课包含单腿训练、颈前深蹲及罗马尼亚硬拉，并提供高脚杯深蹲替代。</td><td>周日取高脚杯深蹲和罗马尼亚硬拉两项，各 4 组。使用能维持动作质量的重量。</td></tr>\n</tbody></table></details>\n<details><summary>组数、次数与恢复如何落到这周</summary><p>这些课程出现过每动作 3–4 组，以及按能力选择动作、休息和次数的安排。本站常规每项 4 组，四个训练日各 6 个动作、24 个工作组。每组通常留 2 次余力。卧推采用 8–12 次区间，按四组完成质量逐步加重。</p><p>二头安排在周二和周五；辅助引体排周三第一项。周三安排两项腹部，其余训练日各一项；周日补一项侧平举。这些是结合你四天日历和重点做的编排。辅助引体与双杠从辅助 35 kg、4 × 8 起步；辅助配重越大越省力。四组达到次数上限且仍有余力，再减少一档辅助。</p><p>第 6、12 周安排减量。前两周先确认能恢复，若连续两次同动作明显退步或酸痛影响下一次训练，先降低负重，必要时提前减量。<a href=\"https://www.bilibili.com/video/BV15iQeB7Epq/?t=762\" target=\"_blank\" rel=\"noopener noreferrer\">重量与恢复讲解 · 12:42 ↗</a></p><p>他在计划逻辑课中也建议按个人薄弱部位调整组合。<a href=\"https://www.bilibili.com/video/BV1EfxK67E3g/?t=785\" target=\"_blank\" rel=\"noopener noreferrer\">训练计划调整 · 13:05 ↗</a></p></details>\n<p class=\"fine\">腹部结合支撑举膝、垫上卷腹与下斜卷腹。<a href=\"https://www.bilibili.com/video/BV1dtyzzaErv/?t=82\" target=\"_blank\" rel=\"noopener noreferrer\">进阶腹部教学 · 1:22 ↗</a> · 核对日期 2026-12-02</p></article>\n";}
 
 function renderTanLesson(id){
  if(programLessons[id])return renderProgramLesson(id);
@@ -729,8 +746,8 @@ function renderTanLesson(id){
  const [file,number,start,length]=clip;
  const source=tanEpisodes[number-1];
  const filename='demo13-'+file+'.mp4';
- const media=location.protocol==='file:'&&!document.querySelector('link[rel="manifest"]')?'https://shuxwang.github.io/form-training-journal/'+filename:'./'+filename;
- return '<div class="tan-lesson"><details class="clip-box"><summary>▶ 播放教学片段 · '+length+' 秒</summary><p>'+kind+' · '+label+'</p><video controls playsinline preload="none" aria-label="'+exercises[id].name+'教学片段" src="'+media+'"></video><small>谭成义 · '+timeLabel(start)+'–'+timeLabel(start+length)+' · <a target="_blank" rel="noopener noreferrer" href="'+videoLink(source,start)+'">B 站原作 ↗</a></small></details><p>'+cue+'</p></div>';
+ const media=mobileMedia(filename);
+ return '<div class="tan-lesson"><section class="clip-box"><h5>教学视频 · '+length+' 秒</h5><p>'+kind+' · '+label+'</p>'+renderClipPlayer(id,media,videoLink(source,start))+'<small>谭成义 · '+timeLabel(start)+'–'+timeLabel(start+length)+' · <a target="_blank" rel="noopener noreferrer" href="'+videoLink(source,start)+'">B 站原作 ↗</a></small></section><p>'+cue+'</p></div>';
 }
 function renderTanLibrary(){
  const list=tanEpisodes.slice(0,21).map((ep,index)=>'<li><a href="'+videoLink(ep,ep.start)+'" target="_blank" rel="noopener noreferrer">'+(index+1)+'. '+ep.title+' · '+timeLabel(ep.start)+' ↗</a><p>'+ep.note+'</p></li>').join('');
@@ -964,7 +981,7 @@ function migrateLegacy14(v){
  return v;
 }
 
-function migrate(v){
+function migrateLegacy15(v){
  if(v.programRevision>=15){repairOpenDrafts(v);return v}
  if(v.programRevision!==14)migrateLegacy14(v);
  const oldDays={"UA": ["incline", "bench", "declinefly", "lateral", "rearDB", "kneeraise"], "UC": ["straightarm", "pulldown", "row", "pronecurl", "benchlean"], "UB": ["facepull", "supportedfly", "lateral", "chestrow", "kneeraise"], "LC": ["squat", "rdl", "neutral", "chestrow", "floorcrunch"]};
@@ -981,6 +998,19 @@ function migrate(v){
  v.programRevision=15;
  repairOpenDrafts(v);
  return v;
+}
+function migrate(v){
+ if(v.programRevision<15)migrateLegacy15(v);
+ const oldDays={UA:['barbellbench','incline','assistedDip','lateral','pronecurl','floorcrunch'],UC:['singlepulldown','singlerow','assistedPullup','rearDB','kneeraise'],UB:['dbpress','rearrow','lateral','chestrow','declinecrunch'],LC:['gobletsquat','rdl','neutral','chestrow','kneeraise']};
+ for(const [date,l] of Object.entries(v.logs)){
+  if(!(l.programRevision<16)||!oldDays[l.session])continue;
+  l.ids ??= [...oldDays[l.session]];
+  const started=Object.values(l.sets||{}).some(rows=>rows.some(r=>r.done||r.kg!==''||r.reps!==''));
+  const warmed=Object.values(l.warmups||{}).some(w=>Object.values(w).some(n=>n!==''));
+  if(date<today()||l.checked||started||warmed||l.session!==scheduled(date))continue;
+  l.ids=[...sessions[l.session].ids];l.sets={};l.programRevision=16;
+ }
+ v.programRevision=16;repairOpenDrafts(v);return v;
 }
 function repairOpenDrafts(v){
  let changed=false;
@@ -999,10 +1029,10 @@ function repairOpenDrafts(v){
 }
 function applyCurrentPlan(){
  const l=state.logs[selected];
- if(loadFailed||selected!==today()||!l||l.checked||!(l.programRevision<15)||!order.includes(l.session)||l.session!==scheduled(selected))return;
+ if(loadFailed||selected!==today()||!l||l.checked||!(l.programRevision<16)||!order.includes(l.session)||l.session!==scheduled(selected))return;
  // Keep every entered set and warm-up under its original exercise ID.
  const before=structuredClone(l);
- l.ids=[...sessions[l.session].ids];l.programRevision=15;
+ l.ids=[...sessions[l.session].ids];l.programRevision=16;
  for(const id of l.ids)ensureSets(l,id);
  if(!save()){state.logs[selected]=before;toast('保存未成功，已保留原计划。');return}
  render();toast('今天已切换新版；原有数据保留在下方，请勿重复补量。');
@@ -1020,7 +1050,7 @@ function refreshPage(){
 }
 function logNotice(l){
  if(!state.logs[selected])return '';
- const old=order.includes(l.session)&&l.programRevision<15;
+ const old=order.includes(l.session)&&l.programRevision<16;
  const changed=l.workSetsUpdated===true;
  let message='';
  if(changed&&!l.checked)message='未完成记录的工作组已补齐；原来的重量、次数、完成勾选均已保留。';
@@ -1031,18 +1061,18 @@ function logNotice(l){
  if(l.exercisePlanUpdated&&!l.checked)message+=' 已加入新版动作；你原有的重量、次数和勾选保留，新动作从空白开始。';
  if(old&&order.includes(scheduled(selected))){
   const day=scheduled(selected);
-  message='这是旧版训练记录，保留了当时的动作和重量，并非当前计划。新版周二有平板杠铃卧推、辅助双杠，周三有辅助引体。 <button class="btn small secondary" data-preview="'+day+'">查看当前'+weekdays[parseDate(selected).getDay()]+'计划</button>';
+  message='这是旧版训练记录，保留了当时的动作和重量，并非当前计划。新版四天各 6 个动作，周二有平板杠铃卧推、辅助双杠，周三先练辅助引体；无需龙门架。 <button class="btn small secondary" data-preview="'+day+'">查看当前'+weekdays[parseDate(selected).getDay()]+'计划</button>';
  }
  if(old&&!l.checked&&selected===today()&&l.session===scheduled(selected))message+='<br><button class="btn small" data-action="apply-current-plan">今天改用新版 · 保留已填数据</button><p>若今天已按旧计划练过，可继续旧计划；不要再补一整套新版。</p>';
  const reopen=l.checked&&selected===today()&&sessionIds(l).some(id=>(l.sets[id]?.length||0)<4);
  return message||reopen?`<div class="banner">${message}${reopen?'<br><button class="btn small" data-action="reopen-four">保留已做组，补齐并继续今天的训练</button>':''}</div>`:'';
 }
 function validWarmups(v){return v===undefined||!!(v&&typeof v==='object'&&!Array.isArray(v)&&Object.entries(v).every(([id,w])=>Object.hasOwn(exercises,id)&&w&&typeof w==='object'&&Object.entries(w).every(([k,n])=>['work','increment','bar'].includes(k)&&(n===''||inRange(n,0,1000)))))}
-function renderPlanAccess(){return `<section class="card plan-access"><div class="section-heading"><h2>当前计划 · 12 月 2 日更新</h2><span>常规工作组，热身另计；休息日也能查看</span></div><p>周二：<strong>平板杠铃卧推、辅助双杠臂屈伸</strong>；周三：<strong>辅助引体向上</strong>。点击对应日期查看完整动作。</p><button class="btn outline small" data-action="refresh-page">刷新网页 · 保留记录</button><div class="plan-access-buttons">${order.map((k,i)=>`<button class="btn secondary" data-preview="${k}">${weekdays[state.profile.days[i]]} · ${sessions[k].title} ↗</button>`).join('')}</div></section>`}
+function renderPlanAccess(){return `<section class="card plan-access"><div class="section-heading"><h2>当前计划 · 四天各 6 个动作</h2><span>常规工作组，热身另计；休息日也能查看</span></div><p>周二：<strong>平板杠铃卧推、辅助双杠臂屈伸</strong>；周三：<strong>辅助引体向上</strong>。每项 4 个正式组；正式计划无需龙门架。点击对应日期查看完整动作。</p><button class="btn outline small" data-action="refresh-page">刷新网页 · 保留记录</button><div class="plan-access-buttons">${order.map((k,i)=>`<button class="btn secondary" data-preview="${k}">${weekdays[state.profile.days[i]]} · ${sessions[k].title} ↗</button>`).join('')}</div></section>`}
 function renderPlanDetail(){const k=order.includes(planSession)?planSession:'UA',ss=sessions[k],l={session:k,ids:[...ss.ids],sets:{},warmups:{}};for(const id of l.ids)l.sets[id]=Array.from({length:exercises[id].sets},()=>({kg:'',reps:'',done:false}));return `<article id="plan-detail" class="card"><div class="section-heading"><h2>动作与热身手册</h2><span>任何日期都可查看</span></div><div class="plan-access-buttons">${order.map(id=>`<button class="btn ${id===k?'':'secondary'} small" data-preview="${id}" aria-pressed="${id===k}">${sessions[id].title}</button>`).join('')}</div><h3>${weekdays[state.profile.days[order.indexOf(k)]]} · ${ss.title}</h3><p class="fine">${ss.focus} · ${ss.time}</p><div class="banner">这里展示常规周完整计划：每个动作 4 个工作组（热身另计），与今天是否休息无关。可试算热身重量，试算不保存，也不会产生打卡记录。正式训练请返回「今日打卡」；第 6、12 周的组数会在那里自动减量。</div>${renderPreparation(k)}${l.ids.map((id,i)=>renderExercise(id,i,l)).join('')}</article>`}
 function renderSchedule(){return `<div class="week-plan">${[['周一','休息 / 组会'],['周二','胸肩＋腹'],['周三','背后束＋腹'],['周四','恢复 / 有氧'],['周五','肩背＋腹'],['周六','恢复 / 有氧'],['周日','腿背＋腹']].map(([d,t])=>`<div>${d}<b>${t}</b></div>`).join('')}</div>`}
-function renderVolume(){const per=id=>order.reduce((n,k)=>n+(sessions[k].ids.includes(id)?exercises[id].sets:0),0);const groups=[['胸部',per('barbellbench')+per('assistedDip')+per('incline')+per('bench')+per('singlepress')+per('fly')+per('declinefly')],['背部',per('singlepulldown')+per('singlerow')+per('assistedPullup')+per('pulldown')+per('chestrow')+per('row')+per('neutral')+per('straightarm')],['肩中束 / 后束',`${per('lateral')} / ${per('rearrow')+per('rear')+per('rearDB')+per('supportedfly')+per('facepull')}`],['推肩',per('dbpress')+per('shoulderpress')],['股四头',per('gobletsquat')+per('squat')+per('legpress')+per('split')],['腘绳肌',per('rdl')+per('legcurl')],['小腿 / 核心',`${per('calf')} / ${per('declinecrunch')+per('crunch')+per('floorcrunch')+per('benchlean')+per('deadbug')+per('kneeraise')+per('reversecrunch')+per('pallof')}`],['二头 / 三头直接组',`${per('curl')+per('hammer')+per('pronecurl')} / ${per('triceps')+per('overheadtri')}`]];return `<article class="card prose"><h3>上肢与腹部优先 · 常规周工作组</h3><p>固定周二、周三、周五、周日训练；每个动作都是 4 个工作组，热身另计。背部每周 24 个直接组，肩中束 8 组、后束 8 组，另有推肩 4 组。腹部每个训练日 4 组，共 16 组。周二三个胸部动作共 12 组，周日两个腿部动作共 8 组。常规四天分别为 24、20、20、20 组。前两周保留 2–3 次余力，观察恢复后再推进负重；腿部出现变形即收组，下组降重。</p><div class="volume-grid">${groups.map(([k,n])=>`<div>${k}<b>${n} <small>组 / 周</small></b></div>`).join('')}</div><p>按主要目标肌群统计；臀肌由深蹲与罗马尼亚硬拉共同训练，不把复合动作刺激重复算成手臂或前束的直接组。热身与激活不计入这些组数。</p><div class="volume-total">${order.map(k=>`${sessions[k].title}：${sessions[k].ids.reduce((n,id)=>n+exercises[id].sets,0)} 组`).join('　·　')}</div><p>工作组通常保留 1–3 次标准动作余力，动作幅度稳定。第 1–2 周也执行完整组数，但保留 2–3 次余力；第 6、12 周减量。常规周每动作 4 组；第 6、12 周明确安排每动作 2 组的减量恢复。若连续退步或酸痛超过 72 小时并影响动作，先处理疲劳，不为了凑组数勉强完成。</p></article>`}
-function renderPreparation(k){const upper=['UA','UB','UC'].includes(k);return `<section class="prep"><h3>先做这套热身与动作准备 · ${upper?'上肢日':'下肢日'}</h3><ol>${upper?`<li><b>一般热身：</b>跑步机快走或单车 5 分钟，身体微热、呼吸略快，但能完整说话。</li><li><b>肩胛俯卧撑 1 × 10：</b>双手撑墙或高凳，手肘伸直，只让肩胛靠近再推开；躯干保持直线。</li><li><b>轻弹力带外旋 1 × 12 / 侧：</b>肘夹身体侧面、屈肘 90°，前臂向外转，躯干不扭。选能轻松做 20 次以上的带子；带子阻力不硬换算成公斤。</li>${k==='UC'?'<li><b>凳上支撑屈伸肘 · 轻松做 1–2 组，每组 6 次。</b>面对稳固高凳，双手撑牢，脚向凳靠近以减轻负荷，躯干保持直线，小幅屈伸肘。结束后进入单臂绳索斜向下拉的递增热身。</li>':k==='UA'?'<li><b>高凳俯卧撑 · 1 组 6–8 次。</b>双手撑牢凳面，身体成直线，轻松推起。随后用空杆开始平板杠铃卧推热身。</li>':'<li><b>墙面滑手 1 × 8：</b>肋骨下沉，双臂沿墙上滑至无痛范围；不要耸肩或塌腰。随后按下方第一个动作的提示递增热身。</li>'}`:`<li><b>一般热身：</b>单车或跑步机快走 5 分钟，轻微发热即可。</li><li><b>扶墙踝前移 1 × 10 / 侧：</b>脚跟着地，膝盖向脚尖方向前送，活动到无痛范围。</li><li><b>自重深蹲 1 × 10：</b>脚掌踩稳、膝盖与脚尖同向；用当天能稳定控制的深度，不追求强压到底。</li><li><b>自重臀桥 1 × 10：</b>肋骨下沉，臀部顶起并停 1 秒；不要靠腰向后折。</li><li><b>徒手髋铰链 1 × 8：</b>微屈膝，臀部向后推，脊柱稳定。随后按当天第一个腿部动作递增热身。</li>`}</ol><p class="fine">以上动作按标注次数完成一轮，约 8–10 分钟，不追求酸胀或力竭。这里的“激活”用于排练动作、确认舒适范围，并不是把肌肉练累。递增负重热身另需约 5–10 分钟，其他动作按各自提示衔接。</p></section>`}
+function renderVolume(){const per=id=>order.reduce((n,k)=>n+(sessions[k].ids.includes(id)?exercises[id].sets:0),0);const groups=[['胸部',per('barbellbench')+per('assistedDip')+per('incline')+per('bench')+per('singlepress')+per('fly')+per('declinefly')],['背部',per('singlepulldown')+per('singlerow')+per('assistedPullup')+per('pulldown')+per('chestrow')+per('row')+per('neutral')+per('straightarm')],['肩中束 / 后束',`${per('lateral')} / ${per('rearrow')+per('rear')+per('rearDB')+per('supportedfly')+per('facepull')}`],['推肩',per('dbpress')+per('shoulderpress')],['股四头',per('gobletsquat')+per('squat')+per('legpress')+per('split')],['腘绳肌',per('rdl')+per('legcurl')],['小腿 / 核心',`${per('calf')} / ${per('declinecrunch')+per('crunch')+per('floorcrunch')+per('benchlean')+per('deadbug')+per('kneeraise')+per('reversecrunch')+per('pallof')}`],['二头 / 三头直接组',`${per('curl')+per('hammer')+per('pronecurl')} / ${per('triceps')+per('overheadtri')}`]];return `<article class="card prose"><h3>上肢与腹部优先 · 常规周工作组</h3><p>固定周二、周三、周五、周日训练；每个动作都是 4 个工作组，热身另计。背部每周 24 个直接组，肩中束 12 组、后束 8 组，另有推肩 4 组。周三腹部 8 组，其余训练日各 4 组，共 20 组。周二三个胸部动作共 12 组，周日两个腿部动作共 8 组。四天各 6 个动作、24 组，每周共 96 组；二头直接训练共 8 组。这个总量较高，保留 2–3 次余力，不以增加动作数为由每组力竭。前两周保留 2–3 次余力，观察恢复后再推进负重；腿部出现变形即收组，下组降重。</p><div class="volume-grid">${groups.map(([k,n])=>`<div>${k}<b>${n} <small>组 / 周</small></b></div>`).join('')}</div><p>按主要目标肌群统计；臀肌由深蹲与罗马尼亚硬拉共同训练，不把复合动作刺激重复算成手臂或前束的直接组。热身与激活不计入这些组数。</p><div class="volume-total">${order.map(k=>`${sessions[k].title}：${sessions[k].ids.reduce((n,id)=>n+exercises[id].sets,0)} 组`).join('　·　')}</div><p>工作组通常保留 1–3 次标准动作余力，动作幅度稳定。第 1–2 周也执行完整组数，但保留 2–3 次余力；第 6、12 周减量。常规周每动作 4 组；第 6、12 周明确安排每动作 2 组的减量恢复。若连续退步或酸痛超过 72 小时并影响动作，先处理疲劳，不为了凑组数勉强完成。</p></article>`}
+function renderPreparation(k){const upper=['UA','UB','UC'].includes(k);return `<section class="prep"><h3>先做这套热身与动作准备 · ${upper?'上肢日':'下肢日'}</h3><ol>${upper?`<li><b>一般热身：</b>跑步机快走或单车 5 分钟，身体微热、呼吸略快，但能完整说话。</li><li><b>肩胛俯卧撑 1 × 10：</b>双手撑墙或高凳，手肘伸直，只让肩胛靠近再推开；躯干保持直线。</li><li><b>轻弹力带外旋 1 × 12 / 侧：</b>肘夹身体侧面、屈肘 90°，前臂向外转，躯干不扭。选能轻松做 20 次以上的带子；带子阻力不硬换算成公斤。</li>${k==='UC'?'<li><b>凳上支撑屈伸肘 · 轻松做 1–2 组，每组 6 次。</b>面对稳固高凳，双手撑牢，脚向凳靠近以减轻负荷，躯干保持直线，小幅屈伸肘。结束后进入辅助引体热身：先增加辅助重量，轻松排练。</li>':k==='UA'?'<li><b>高凳俯卧撑 · 1 组 6–8 次。</b>双手撑牢凳面，身体成直线，轻松推起。随后用空杆开始平板杠铃卧推热身。</li>':'<li><b>墙面滑手 1 × 8：</b>肋骨下沉，双臂沿墙上滑至无痛范围；不要耸肩或塌腰。随后按下方第一个动作的提示递增热身。</li>'}`:`<li><b>一般热身：</b>单车或跑步机快走 5 分钟，轻微发热即可。</li><li><b>扶墙踝前移 1 × 10 / 侧：</b>脚跟着地，膝盖向脚尖方向前送，活动到无痛范围。</li><li><b>自重深蹲 1 × 10：</b>脚掌踩稳、膝盖与脚尖同向；用当天能稳定控制的深度，不追求强压到底。</li><li><b>自重臀桥 1 × 10：</b>肋骨下沉，臀部顶起并停 1 秒；不要靠腰向后折。</li><li><b>徒手髋铰链 1 × 8：</b>微屈膝，臀部向后推，脊柱稳定。随后按当天第一个腿部动作递增热身。</li>`}</ol><p class="fine">以上动作按标注次数完成一轮，约 8–10 分钟，不追求酸胀或力竭。这里的“激活”用于排练动作、确认舒适范围，并不是把肌肉练累。递增负重热身另需约 5–10 分钟，其他动作按各自提示衔接。</p></section>`}
 function warmupSpec(id){
  if(exercises[id].assistance)return {assistance:true,steps:[[15,6],[10,3]],preface:'你当前的起点是辅助 35 kg、4 × 8。热身先增大辅助配重，轻松排练；辅助数值越大越省力。工作组仍留约 2 次余力，若做不到 8 次标准动作，增加一档辅助。'};
  if(id==='barbellbench')return {steps:[[.4,8],[.6,5],[.8,3]],bar:true,preface:'先用实际空杆轻松做 8–10 次，再按当天工作总重递增。重量包含杠铃，不套用此前单只哑铃的公斤数。'};
@@ -1070,7 +1100,7 @@ function warmupSpec(id){
  if(id==='pallof')return {steps:[[.4,6]],preface:'每侧轻阻力试做 6 次，推出后停 2 秒，躯干不旋转。两侧做完算一组热身；能稳定控制再进入工作组。'};
  if(id==='legcurl')return {steps:[[.4,10]],preface:'硬拉已经训练髋伸展，腿弯举改练屈膝。对齐膝关节与器械轴，先一组轻配重熟悉轨迹。'};
  if(id==='shoulderpress')return {steps:[[.5,8],[.75,4]],preface:'上斜卧推后做推肩，使用两组递增热身确认垂直推举轨迹，不必重复完整三组卧推热身。'};
- if(id==='neutral')return {steps:[[.5,8],[.75,4]],preface:'周日第一个拉背动作。中等握距掌心相对，先在两档轻重量下确认能稳住躯干再进入正式组。'};
+ if(id==='neutral')return {steps:[[.5,8],[.75,4]],preface:'使用固定高位下拉机；调好座位和压腿垫。中等握距掌心相对，先在两档轻重量下确认能稳住躯干再进入正式组。'};
  const first=['incline','bench','shoulderpress'].includes(id);
  if(id==='legpress')return {steps:[[.5,8]],preface:'已完成深蹲和硬拉，先空车 8 次熟悉这台器械，再做一组轻配重；仅计算加挂配重，空车自身仍有阻力。'};
  if(id==='reversecrunch')return {steps:[],preface:'自重，热身先做仰卧骨盆后倾 5 次，再做反向卷腹 5 次，控制落回、不甩腿；休息 30 秒进入工作组。'};
